@@ -45,30 +45,35 @@ export default function App() {
   const [timerRunning, setTimerRunning] = useState(false);
 
   const stageRef = useRef(null);
-  const touchStartX = useRef(null);
+  const currentIndexRef = useRef(currentIndex);
+  const touchStart = useRef(null);
 
   const totalSlides = SLIDES_META.length;
 
+  useEffect(() => {
+    currentIndexRef.current = currentIndex;
+  }, [currentIndex]);
+
   const goToSlide = useCallback(
     (targetIdx) => {
-      setCurrentIndex((prev) => {
-        const clamped = Math.max(0, Math.min(totalSlides - 1, targetIdx));
-        if (clamped !== prev) {
-          setDirection(clamped > prev ? 1 : -1);
-        }
-        return clamped;
-      });
+      const prev = currentIndexRef.current;
+      const clamped = Math.max(0, Math.min(totalSlides - 1, targetIdx));
+      if (clamped !== prev) {
+        currentIndexRef.current = clamped;
+        setDirection(clamped > prev ? 1 : -1);
+        setCurrentIndex(clamped);
+      }
     },
     [totalSlides]
   );
 
   const goNext = useCallback(() => {
-    goToSlide(currentIndex + 1);
-  }, [currentIndex, goToSlide]);
+    goToSlide(currentIndexRef.current + 1);
+  }, [goToSlide]);
 
   const goPrev = useCallback(() => {
-    goToSlide(currentIndex - 1);
-  }, [currentIndex, goToSlide]);
+    goToSlide(currentIndexRef.current - 1);
+  }, [goToSlide]);
 
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -82,13 +87,21 @@ export default function App() {
     }
   }, []);
 
-  // Sync URL hash
+  // Sync URL hash (outbound + inbound hashchange)
   useEffect(() => {
     const hash = `#slide-${currentIndex + 1}`;
     if (window.location.hash !== hash) {
       window.history.replaceState(null, '', hash);
     }
   }, [currentIndex]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      goToSlide(parseInitialSlide());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [goToSlide]);
 
   // Listen to fullscreen state changes
   useEffect(() => {
@@ -108,7 +121,7 @@ export default function App() {
     return () => window.clearInterval(id);
   }, [timerRunning]);
 
-  // Keyboard shortcuts
+  // Keyboard & Wireless Clicker shortcuts
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -126,24 +139,35 @@ export default function App() {
         return;
       }
 
-      if (lightboxItem || gridOpen) return;
+      if (lightboxItem) return;
 
-      if (e.key === 'ArrowRight' || e.key === ' ') {
+      if (e.key === 'g' || e.key === 'G') {
+        e.preventDefault();
+        setGridOpen((v) => !v);
+        return;
+      }
+
+      if (gridOpen) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
         if (e.key === ' ' && tag === 'button') return;
         e.preventDefault();
         goNext();
-      } else if (e.key === 'ArrowLeft') {
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
         goPrev();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides - 1);
       } else if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
         toggleFullscreen();
       } else if (e.key === 'n' || e.key === 'N') {
         e.preventDefault();
         setNotesOpen((v) => !v);
-      } else if (e.key === 'g' || e.key === 'G') {
-        e.preventDefault();
-        setGridOpen((v) => !v);
       } else if (/^[1-9]$/.test(e.key)) {
         const target = Number(e.key) - 1;
         if (target < totalSlides) {
@@ -194,16 +218,30 @@ export default function App() {
   }, [currentIndex, direction]);
 
   const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
+    if (notesOpen || gridOpen || lightboxItem) {
+      touchStart.current = null;
+      return;
+    }
+    if (e.target?.closest?.('[data-scroll-x="true"]')) {
+      touchStart.current = null;
+      return;
+    }
+    const touch = e.touches[0];
+    touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
   };
 
   const handleTouchEnd = (e) => {
-    if (touchStartX.current === null) return;
-    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const delta = touchStartX.current - endX;
-    touchStartX.current = null;
-    if (Math.abs(delta) > 56) {
-      if (delta > 0) goNext();
+    if (!touchStart.current) return;
+    const touch = e.changedTouches[0];
+    if (!touch) {
+      touchStart.current = null;
+      return;
+    }
+    const dx = touchStart.current.x - touch.clientX;
+    const dy = touchStart.current.y - touch.clientY;
+    touchStart.current = null;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx > 0) goNext();
       else goPrev();
     }
   };
@@ -254,12 +292,12 @@ export default function App() {
       <div className="paper-grain-overlay" aria-hidden="true" />
 
       {/* Main Projector 16:9 Stage (responsive vertical stack on mobile) */}
-      <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[1360px] flex-col justify-center px-4 sm:px-8 lg:px-12 pt-6 sm:pt-8 pb-24">
+      <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[1360px] flex-col justify-center px-4 sm:px-8 lg:px-10 pt-4 sm:pt-5 lg:pt-6 pb-20">
         <div
           ref={stageRef}
           key={currentIndex}
           data-testid={`slide-stage-${currentIndex + 1}`}
-          className="w-full min-h-[calc(100dvh-9rem)] lg:min-h-[640px] flex flex-col justify-between"
+          className="w-full min-h-[calc(100dvh-7.5rem)] lg:min-h-[600px] flex flex-col justify-between"
         >
           {renderActiveSlide()}
         </div>
@@ -290,6 +328,7 @@ export default function App() {
         onClose={() => setNotesOpen(false)}
         slideMeta={activeMeta}
         nextSlideMeta={nextMeta}
+        onJumpToSlide={goToSlide}
       />
 
       <SlideGridModal

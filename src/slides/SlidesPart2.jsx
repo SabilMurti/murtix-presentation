@@ -27,7 +27,7 @@ import {
 
 /* ─── SLIDE 8: Trial 14 Hari & Interactive Collective Group Flow ─── */
 export function SlideTrialCollective() {
-  const [simulatedCount, setSimulatedCount] = useState(3);
+  const [simulatedCount, setSimulatedCount] = useState(1);
   const unlocked = simulatedCount >= 3;
   const activeStarterPrice = unlocked ? 500000 : 600000;
 
@@ -238,9 +238,9 @@ export function SlidePricing() {
               className="stagger-item"
               innerClassName="p-5 flex flex-col justify-between gap-4"
             >
-              <div className="space-y-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
                     <h3 className="font-editorial text-2xl font-medium text-[#111111]">
                       {tier.name}
                     </h3>
@@ -249,7 +249,7 @@ export function SlidePricing() {
                   <PastelTag tone={tier.badgeTone}>{tier.badge}</PastelTag>
                 </div>
 
-                <div className="border-y border-[#EAEAEA] py-3.5 space-y-1">
+                <div className="border-y border-[#EAEAEA] py-3 space-y-1.5">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span
                       data-testid={`price-${tier.id}`}
@@ -264,20 +264,19 @@ export function SlidePricing() {
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
                     <span className="text-[#787774] font-mono">
                       ≈ {formatRupiah(monthlyApprox)} / bulan
                     </span>
-                    {isCollective ? (
+                    {isCollective && (
                       <span className="font-semibold text-[#346538]">
                         Hemat {formatRupiah(savings)}
                       </span>
-                    ) : (
-                      <span className="text-[#787774]">
-                        Perpanjangan: {formatRupiah(tier.renewalPrice)}/thn
-                      </span>
                     )}
                   </div>
+                  <p className="text-[11px] text-[#787774]">
+                    Perpanjangan Thn ke-2+: <span className="font-mono font-medium text-[#2F3437]">{formatRupiah(tier.renewalPrice)}/thn</span>
+                  </p>
                 </div>
 
                 <ul className="space-y-2">
@@ -294,7 +293,7 @@ export function SlidePricing() {
               </div>
 
               <div className="rounded-xl border border-[#EAEAEA] bg-[#F7F6F3] px-3.5 py-2.5 space-y-1 text-[11px]">
-                <p className="font-mono text-[#111111] font-medium truncate">{tier.domain}</p>
+                <p className="font-mono text-[#111111] font-medium leading-snug">{tier.domain}</p>
                 <p className="text-[#787774]">{tier.watermark}</p>
               </div>
             </DoubleBezel>
@@ -310,35 +309,35 @@ export function SlideComparisonTable() {
   const renderCell = (value, isMono) => {
     if (value === true) {
       return (
-        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#EDF3EC] text-[#346538]">
-          <Check size={13} weight="bold" aria-label="Tersedia" />
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#EDF3EC] text-[#346538]">
+          <Check size={12} weight="bold" aria-label="Tersedia" />
         </span>
       );
     }
     if (value === false) {
       return (
-        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F7F6F3] text-[#787774]">
-          <Minus size={13} weight="bold" aria-label="Tidak termasuk" />
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F7F6F3] text-[#787774]">
+          <Minus size={12} weight="bold" aria-label="Tidak termasuk" />
         </span>
       );
     }
     return (
-      <span className={`text-xs ${isMono ? 'font-mono font-medium tabular-nums-strict' : ''}`}>
+      <span className={`text-[11.5px] leading-tight ${isMono ? 'font-mono font-medium tabular-nums-strict' : ''}`}>
         {value}
       </span>
     );
   };
 
   return (
-    <div className="flex flex-col justify-between gap-4 h-full">
+    <div className="flex flex-col justify-between gap-2.5 h-full">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <div className="stagger-item">
             <PastelTag tone="neutral">Perbandingan Lengkap</PastelTag>
           </div>
           <h2
             className="stagger-item font-editorial text-[#111111]"
-            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.55rem)' }}
+            style={{ fontSize: 'clamp(1.55rem, 2.5vw, 2.25rem)' }}
           >
             Matriks kuota &amp; fitur tanpa biaya tersembunyi.
           </h2>
@@ -349,43 +348,47 @@ export function SlideComparisonTable() {
       </div>
 
       <DoubleBezel className="stagger-item my-auto" innerClassName="overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[660px]">
-          <thead>
-            <tr className="border-b border-[#EAEAEA] bg-[#F7F6F3]">
-              <th className="py-2.5 px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#787774] w-[37%]">
-                Parameter / Fitur
-              </th>
-              <th className="py-2.5 px-3 text-center text-xs font-semibold text-[#111111] w-[20%]">
-                Starter <span className="block font-normal text-[10px] text-[#787774]">(+ Trial 14 Hari)</span>
-              </th>
-              <th className="py-2.5 px-3 text-center text-xs font-semibold text-[#1F6C9F] bg-[#E1F3FE]/45 w-[21%]">
-                Standar <span className="block font-normal text-[10px] text-[#1F6C9F]/80">BC Aktif</span>
-              </th>
-              <th className="py-2.5 px-3 text-center text-xs font-semibold text-[#111111] w-[22%]">
-                Enterprise <span className="block font-normal text-[10px] text-[#787774]">(demo.murtix.cloud)</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#EAEAEA]">
-            {COMPARISON_ROWS.map((row) => (
-              <tr
-                key={row.feature}
-                className={row.highlight ? 'bg-[#EDF3EC]/45 font-medium' : 'bg-[#FFFFFF]'}
-              >
-                <td className="py-2 px-4 text-xs font-medium text-[#2F3437]">{row.feature}</td>
-                <td className="py-2 px-3 text-center text-[#2F3437]">
-                  {renderCell(row.starter, row.mono)}
-                </td>
-                <td className="py-2 px-3 text-center text-[#111111] bg-[#E1F3FE]/20">
-                  {renderCell(row.standard, row.mono)}
-                </td>
-                <td className="py-2 px-3 text-center text-[#111111]">
-                  {renderCell(row.enterprise, row.mono)}
-                </td>
+        <div data-scroll-x="true" className="w-full overflow-x-auto">
+          <table className="w-full text-left border-collapse min-w-[660px]">
+            <thead>
+              <tr className="border-b border-[#EAEAEA] bg-[#F7F6F3]">
+                <th className="py-1.5 px-4 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#787774] w-[36%]">
+                  Parameter / Fitur
+                </th>
+                <th className="py-1.5 px-3 text-center text-xs font-semibold text-[#111111] w-[20%]">
+                  Starter <span className="font-normal text-[10px] text-[#787774]">(+ Trial 14h)</span>
+                </th>
+                <th className="py-1.5 px-3 text-center text-xs font-semibold text-[#1F6C9F] bg-[#E1F3FE]/45 w-[21%]">
+                  Standar <span className="font-normal text-[10px] text-[#1F6C9F]/80">• BC Aktif</span>
+                </th>
+                <th className="py-1.5 px-3 text-center text-xs font-semibold text-[#111111] w-[23%]">
+                  Enterprise <span className="font-normal text-[10px] text-[#787774]">• Full Suite</span>
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-[#EAEAEA]">
+              {COMPARISON_ROWS.map((row) => (
+                <tr
+                  key={row.feature}
+                  className={row.highlight ? 'bg-[#EDF3EC]/45 font-medium' : 'bg-[#FFFFFF]'}
+                >
+                  <td className="py-[5px] px-4 text-[11.5px] font-medium text-[#2F3437] leading-tight">
+                    {row.feature}
+                  </td>
+                  <td className="py-[5px] px-3 text-center text-[#2F3437]">
+                    {renderCell(row.starter, row.mono)}
+                  </td>
+                  <td className="py-[5px] px-3 text-center text-[#111111] bg-[#E1F3FE]/20">
+                    {renderCell(row.standard, row.mono)}
+                  </td>
+                  <td className="py-[5px] px-3 text-center text-[#111111]">
+                    {renderCell(row.enterprise, row.mono)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </DoubleBezel>
     </div>
   );
@@ -645,52 +648,52 @@ export function SlideClosing() {
   ];
 
   return (
-    <div className="flex flex-col justify-between gap-6 h-full">
+    <div className="flex flex-col justify-between gap-4 h-full">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <div className="stagger-item">
             <PastelTag tone="neutral">Penutup &amp; Sesi Tanya Jawab</PastelTag>
           </div>
           <h2
             className="stagger-item font-editorial max-w-4xl text-[#111111]"
-            style={{ fontSize: 'clamp(2rem, 3.9vw, 3.5rem)' }}
+            style={{ fontSize: 'clamp(1.75rem, 3.3vw, 3.1rem)' }}
           >
             Terima kasih — mari berdiskusi tentang kebutuhan sekolah Bapak/Ibu.
           </h2>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch my-auto">
-        <div className="lg:col-span-7 grid grid-cols-1 gap-3.5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
+        <div className="lg:col-span-7 grid grid-cols-1 gap-3">
           {promises.map((item) => (
-            <DoubleBezel key={item.title} className="stagger-item" innerClassName="p-4.5 flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#EAEAEA] bg-[#FDFBF7] text-[#111111]">
-                <item.icon size={20} weight="bold" />
+            <DoubleBezel key={item.title} className="stagger-item" innerClassName="p-4 flex items-start gap-3.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#EAEAEA] bg-[#FDFBF7] text-[#111111]">
+                <item.icon size={18} weight="bold" />
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-[#111111]">{item.title}</h3>
-                <p className="text-xs leading-relaxed text-[#787774] mt-1">{item.desc}</p>
+                <p className="text-xs leading-relaxed text-[#787774] mt-0.5">{item.desc}</p>
               </div>
             </DoubleBezel>
           ))}
         </div>
 
         <div className="stagger-item lg:col-span-5">
-          <DoubleBezel highlighted className="h-full" innerClassName="p-6 flex flex-col items-center justify-between gap-4 text-center">
-            <div className="space-y-1">
+          <DoubleBezel highlighted className="h-full" innerClassName="p-5 flex flex-col items-center justify-between gap-3 text-center">
+            <div className="space-y-0.5">
               <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#346538]">
-                <WhatsappLogo size={16} weight="bold" />
+                <WhatsappLogo size={15} weight="bold" />
                 <span>WHATSAPP RESMI MURTIX GROUP</span>
               </p>
-              <p className="text-xs text-[#787774]">
+              <p className="text-[11px] text-[#787774]">
                 Konsultasi aktivasi, surat penawaran resmi BOS/RKAS &amp; bantuan setup
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-3.5">
+            <div className="rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-3">
               <QRCodeSVG
                 value={CONTACT.whatsappUrl}
-                size={168}
+                size={152}
                 bgColor="#FFFFFF"
                 fgColor="#111111"
                 level="M"
@@ -698,8 +701,8 @@ export function SlideClosing() {
               />
             </div>
 
-            <div className="space-y-2.5 w-full">
-              <p className="font-mono text-lg font-semibold text-[#111111] tabular-nums-strict">
+            <div className="space-y-2 w-full">
+              <p className="font-mono text-base font-semibold text-[#111111] tabular-nums-strict">
                 {CONTACT.whatsappDisplay}
               </p>
               <EditorialButton
@@ -715,7 +718,7 @@ export function SlideClosing() {
         </div>
       </div>
 
-      <div className="stagger-item border-t border-[#EAEAEA] pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#787774]">
+      <div className="stagger-item border-t border-[#EAEAEA] pt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#787774]">
         <span>{CONTACT.brand} • Infrastruktur E-Commerce Business Center SMK</span>
         <span className="font-mono text-[#111111]">
           murtix.cloud • demo.murtix.cloud

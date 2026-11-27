@@ -1,7 +1,13 @@
-import { Clock, Lightning, X } from '@phosphor-icons/react';
+import { ArrowRight, Clock, Lightning, X } from '@phosphor-icons/react';
 import { KbdKey, PastelTag } from './DesignPrimitives.jsx';
 
-export default function PresenterNotesDrawer({ open, onClose, slideMeta, nextSlideMeta }) {
+export default function PresenterNotesDrawer({
+  open,
+  onClose,
+  slideMeta,
+  nextSlideMeta,
+  onJumpToSlide,
+}) {
   if (!open || !slideMeta) return null;
 
   return (
@@ -46,18 +52,28 @@ export default function PresenterNotesDrawer({ open, onClose, slideMeta, nextSli
           </ul>
         </div>
 
-        <div className="rounded-xl border border-[#EAEAEA] bg-[#EDF3EC]/60 p-3.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#346538] mb-1">
+        <div className="rounded-xl border border-[#EAEAEA] bg-[#EDF3EC]/60 p-3.5 space-y-2.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#346538]">
             <Lightning size={13} weight="bold" />
             <span>Aksi Panggung</span>
           </div>
           <p className="text-xs leading-relaxed text-[#2F3437]">{slideMeta.stageAction}</p>
+          {slideMeta.stageNextSlideId && onJumpToSlide && (
+            <button
+              type="button"
+              onClick={() => onJumpToSlide(slideMeta.stageNextSlideId - 1)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#111111] px-3 py-1.5 text-xs font-semibold text-[#FDFBF7] transition-colors hover:bg-[#2F3437] cursor-pointer"
+            >
+              <span>{slideMeta.stageNextLabel}</span>
+              <ArrowRight size={13} weight="bold" />
+            </button>
+          )}
         </div>
 
         {nextSlideMeta && (
           <div className="border-t border-[#EAEAEA] pt-3.5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#787774]">
-              Slide Berikutnya
+              Slide Urutan Berikutnya
             </p>
             <p className="mt-1 text-sm font-semibold text-[#111111]">
               {String(nextSlideMeta.id).padStart(2, '0')} — {nextSlideMeta.shortTitle}
@@ -76,8 +92,8 @@ export default function PresenterNotesDrawer({ open, onClose, slideMeta, nextSli
           <KbdKey>F</KbdKey> Penuh
         </span>
         <span className="flex items-center gap-1.5">
-          <KbdKey>←</KbdKey>
-          <KbdKey>→</KbdKey> Navigasi
+          <KbdKey>PgUp</KbdKey>
+          <KbdKey>PgDn</KbdKey> Clicker
         </span>
       </div>
     </aside>

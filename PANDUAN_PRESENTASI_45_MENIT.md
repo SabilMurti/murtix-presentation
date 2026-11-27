@@ -28,16 +28,17 @@
 - [ ] Matikan notifikasi sistem laptop (*Do Not Disturb* / *Focus Assist*) supaya chat pribadi tidak muncul di proyektor.
 - [ ] Tekan tombol **Start Timer (45:00)** di panel kontrol bawah slide begitu MC menyerahkan mikrofon.
 
-### Pintasan Keyboard Deck Presentasi
+### Pintasan Keyboard & Clicker Deck Presentasi
 | Tombol | Fungsi |
 | :--- | :--- |
-| `ArrowRight` / `Space` | Slide berikutnya |
-| `ArrowLeft` | Slide sebelumnya |
+| `ArrowRight` / `Space` / `PageDown` | Slide berikutnya *(mendukung wireless presenter clicker)* |
+| `ArrowLeft` / `PageUp` | Slide sebelumnya *(mendukung wireless presenter clicker)* |
+| `Home` / `End` | Lompat langsung ke Slide 1 atau Slide 13 |
 | `F` | Masuk / keluar mode layar penuh (Fullscreen) |
-| `N` | Buka / tutup laci **Catatan Pembicara** (waktu & skrip per slide) |
-| `G` | Tampilkan kisi 13 slide untuk lompat cepat saat sesi Q&A |
+| `N` | Buka / tutup laci **Catatan Pembicara** (waktu, skrip, dan tombol lompat cepat alur 45 menit) |
+| `G` | Buka / tutup kisi 13 slide untuk lompat cepat saat sesi Q&A |
 | `1` – `9` | Lompat langsung ke slide 1 sampai 9 |
-| `Esc` | Tutup laci catatan atau kisi slide |
+| `Esc` | Tutup tampilan perbesar gambar, kisi slide, atau laci catatan |
 
 ---
 

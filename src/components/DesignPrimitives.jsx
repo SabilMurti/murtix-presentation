@@ -28,14 +28,14 @@ export function DoubleBezel({
 }) {
   return (
     <div
-      className={`p-1.5 ${outerRadius} transition-transform duration-500 ease-haptic ${
+      className={`min-w-0 p-1.5 ${outerRadius} transition-transform duration-500 ease-haptic ${
         highlighted
           ? 'bg-[#111111]/[0.06] ring-1 ring-[#111111]/20'
           : 'bg-[#111111]/[0.03] ring-1 ring-[#111111]/[0.07]'
       } ${className}`}
     >
       <div
-        className={`h-full bg-[#FFFFFF] ring-1 ring-[#EAEAEA] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] ${innerRadius} ${innerClassName}`}
+        className={`h-full min-w-0 bg-[#FFFFFF] ring-1 ring-[#EAEAEA] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] ${innerRadius} ${innerClassName}`}
       >
         {children}
       </div>
@@ -50,18 +50,19 @@ export function FauxOsWindow({
   alt,
   caption,
   aspectClass = 'aspect-[16/10]',
+  compactChrome = false,
   onInspect,
   className = '',
 }) {
   return (
     <DoubleBezel className={className} innerClassName="overflow-hidden flex flex-col">
-      <div className="flex items-center justify-between gap-3 border-b border-[#EAEAEA] bg-[#FBFBFA] px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[#EAEAEA] bg-[#FBFBFA] px-3 py-2">
         <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-[#D9D8D4]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#D9D8D4]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#D9D8D4]" />
         </div>
-        <div className="truncate rounded-md border border-[#EAEAEA] bg-[#FFFFFF] px-3 py-0.5 font-mono text-[11px] text-[#787774]">
+        <div className="min-w-0 flex-1 max-w-[75%] text-center truncate rounded-md border border-[#EAEAEA] bg-[#FFFFFF] px-2.5 py-0.5 font-mono text-[11px] text-[#787774]">
           {url}
         </div>
         {onInspect ? (
@@ -70,12 +71,13 @@ export function FauxOsWindow({
             onClick={() => onInspect({ src, alt, title: title || url, caption })}
             className="inline-flex items-center gap-1 rounded-md border border-[#EAEAEA] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-medium text-[#2F3437] transition-colors duration-300 ease-haptic hover:bg-[#111111] hover:text-[#FFFFFF] cursor-pointer shrink-0"
             title="Perbesar tampilan"
+            aria-label={`Perbesar ${title || url}`}
           >
             <MagnifyingGlassPlus size={13} weight="bold" />
-            <span className="hidden sm:inline">Perbesar</span>
+            {!compactChrome && <span className="hidden sm:inline">Perbesar</span>}
           </button>
         ) : (
-          <div className="w-8 shrink-0" />
+          <div className="w-7 shrink-0" />
         )}
       </div>
 
@@ -94,9 +96,11 @@ export function FauxOsWindow({
       </div>
 
       {caption && (
-        <div className="border-t border-[#EAEAEA] bg-[#FFFFFF] px-4 py-2.5 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[#2F3437]">{title}</span>
-          <span className="text-[11px] text-[#787774] truncate">{caption}</span>
+        <div className="border-t border-[#EAEAEA] bg-[#FFFFFF] px-3.5 py-2 flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-[#2F3437] truncate">{title}</span>
+          {!compactChrome && (
+            <span className="text-[11px] text-[#787774] truncate shrink-0">{caption}</span>
+          )}
         </div>
       )}
     </DoubleBezel>

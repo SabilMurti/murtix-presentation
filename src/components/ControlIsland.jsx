@@ -39,9 +39,9 @@ export default function ControlIsland({
   return (
     <nav
       aria-label="Kontrol Presentasi"
-      className="fixed bottom-4 left-1/2 z-30 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-2xl"
+      className="fixed bottom-3 left-1/2 z-30 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-2xl"
     >
-      <div className="rounded-full bg-[#FFFFFF]/90 backdrop-blur-xl ring-1 ring-[#111111]/10 px-2.5 py-2 shadow-[0_8px_30px_rgba(17,17,17,0.06)]">
+      <div className="rounded-full bg-[#FFFFFF]/92 backdrop-blur-xl ring-1 ring-[#111111]/10 px-2.5 py-1.5 shadow-[0_8px_28px_rgba(17,17,17,0.06)]">
         <div className="flex items-center justify-between gap-2">
           {/* Navigation prev / counter / next */}
           <div className="flex items-center gap-1.5">

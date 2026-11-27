@@ -317,11 +317,13 @@ export const SLIDES_META = [
     shortTitle: 'Ekosistem & Isolasi',
     timeCue: '16:30 – 17:00',
     durationMin: 1,
+    stageNextSlideId: 11,
+    stageNextLabel: 'Lompat ke Live Demo QR (17:00)',
     speakerNotes: [
       'Tunjukkan halaman pendaftaran murtix.cloud serta arsitektur isolasi database: 1 sekolah = 1 file database SQLite dan folder media terpisah.',
       'Jamin ke audiens bahwa data penjualan sekolah A secara teknis tidak mungkin terlihat oleh sekolah B.',
     ],
-    stageAction: 'Tips panggung: tekan G lalu lompat ke Slide 11 untuk Live Demo sekarang, atau lanjut urut.',
+    stageAction: 'Sesuai alur 45 menit: klik tombol lompat ke Slide 11 (Live Demo QR) sekarang, atau lanjut urut ke Slide 8.',
   },
   {
     id: 8,
@@ -354,11 +356,13 @@ export const SLIDES_META = [
     shortTitle: 'Tabel Perbandingan',
     timeCue: '32:30 – 35:00',
     durationMin: 2.5,
+    stageNextSlideId: 12,
+    stageNextLabel: 'Lanjut ke Praktik Daftar (35:00)',
     speakerNotes: [
       'Beri waktu audiens membaca tabel perbandingan jujur tanpa biaya tersembunyi.',
       'Garis bawahi pembeda kunci: Standar membuka kuota Unlimited + Kupon/Flash Sale + Export Excel + Domain .sch.id; Enterprise membuka LiveChat + PDF LPJ + Audit Log + White-Label.',
     ],
-    stageAction: 'Biarkan tabel tampil stabil 1–2 menit agar guru sempat memotret layar.',
+    stageAction: 'Biarkan tabel tampil stabil 1–2 menit agar guru sempat memotret layar. Bila Live Demo sudah selesai, lompat ke Slide 12.',
   },
   {
     id: 11,
@@ -366,12 +370,14 @@ export const SLIDES_META = [
     shortTitle: 'Live Demo QR',
     timeCue: '17:00 – 27:00',
     durationMin: 10,
+    stageNextSlideId: 8,
+    stageNextLabel: 'Lanjut ke Skema Trial & Harga (27:00)',
     speakerNotes: [
       'Ajak 2–3 guru di ruangan scan QR menuju demo.murtix.cloud dan tes checkout sekarang menggunakan kupon FORUM10.',
       'Pindah ke Tab 2 (demo.murtix.cloud/admin): tunjukkan pesanan guru masuk secara real-time, sebut namanya, cetak struk, tunjukkan Kupon/Flash Sale/LiveChat.',
       'Tutup demo dengan wow-moment: klik Export PDF Laporan LPJ dan buka hasilnya di proyektor!',
     ],
-    stageAction: 'Berikan waktu 60 detik untuk guru scan QR, lalu pindah ke Tab 2 browser (Admin Demo).',
+    stageAction: 'Berikan waktu 60 detik untuk guru scan QR, pindah ke Tab 2 (Admin Demo), lalu kembali ke Slide 8 untuk membahas harga.',
   },
   {
     id: 12,

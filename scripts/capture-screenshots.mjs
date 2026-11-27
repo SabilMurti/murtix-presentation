@@ -94,32 +94,86 @@ const SHARED_CSS = `
 
 function buildStorefrontHtml() {
   const products = [
-    { name: 'Es Kopi Susu Gula Aren BC', cat: 'Minuman • Kuliner', price: 'Rp 10.000', orig: 'Rp 12.000', tag: 'Flash Sale', tone: 'rose', accent: '#E8DFD1' },
-    { name: 'Risoles Mayo Isi 3 (Hangat)', cat: 'Snack • Tata Boga', price: 'Rp 8.000', orig: '', tag: 'Terlaris', tone: 'sage', accent: '#EFE7D4' },
-    { name: 'Tote Bag Kanvas Edisi DKV', cat: 'Merchandise • DKV', price: 'Rp 38.000', orig: 'Rp 45.000', tag: 'Pre-Order', tone: 'sky', accent: '#DFEAF2' },
-    { name: 'Paket ATK Ujian Lengkap', cat: 'ATK • Pemasaran', price: 'Rp 15.000', orig: '', tag: 'Tersedia', tone: 'sage', accent: '#E4ECE3' },
-    { name: 'Bento Ayam Katsu Sambal Matah', cat: 'Makanan • Kuliner', price: 'Rp 16.000', orig: '', tag: 'Pre-Order', tone: 'ochre', accent: '#F3EAD4' },
-    { name: 'Jasa Cetak & Jilid Makalah', cat: 'Jasa • Unit Produksi', price: 'Rp 5.000', orig: '', tag: 'Tersedia', tone: 'sky', accent: '#E6ECEF' },
+    {
+      name: 'Es Kopi Susu Gula Aren BC',
+      cat: 'Minuman • Kuliner',
+      price: 'Rp 10.000',
+      orig: 'Rp 12.000',
+      tag: 'Flash Sale',
+      tone: 'rose',
+      accent: '#EDE4D6',
+      svg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="14" y="14" width="20" height="24" rx="4" stroke="#2F3437" stroke-width="2"/><path d="M12 14h24M19 8h10l1 6H18l1-6Z" stroke="#2F3437" stroke-width="2"/><path d="M14 25h20" stroke="#9F2F2D" stroke-width="2" stroke-dasharray="3 2"/></svg>',
+    },
+    {
+      name: 'Risoles Mayo Isi 3 (Hangat)',
+      cat: 'Snack • Tata Boga',
+      price: 'Rp 8.000',
+      orig: '',
+      tag: 'Terlaris',
+      tone: 'sage',
+      accent: '#EFE8D8',
+      svg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="8" y="20" width="32" height="14" rx="7" stroke="#2F3437" stroke-width="2"/><path d="M15 27h18M18 14c0-2 2-3 2-5M24 14c0-2 2-3 2-5M30 14c0-2 2-3 2-5" stroke="#346538" stroke-width="2" stroke-linecap="round"/></svg>',
+    },
+    {
+      name: 'Tote Bag Kanvas Edisi DKV',
+      cat: 'Merchandise • DKV',
+      price: 'Rp 38.000',
+      orig: 'Rp 45.000',
+      tag: 'Pre-Order',
+      tone: 'sky',
+      accent: '#E2ECF3',
+      svg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="11" y="16" width="26" height="24" rx="3" stroke="#2F3437" stroke-width="2"/><path d="M18 16v-3a6 6 0 0 1 12 0v3" stroke="#2F3437" stroke-width="2"/><circle cx="24" cy="28" r="5" stroke="#1F6C9F" stroke-width="2"/></svg>',
+    },
+    {
+      name: 'Paket ATK Ujian Lengkap',
+      cat: 'ATK • Pemasaran',
+      price: 'Rp 15.000',
+      orig: '',
+      tag: 'Tersedia',
+      tone: 'sage',
+      accent: '#E6EEE5',
+      svg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="12" y="10" width="20" height="28" rx="2" stroke="#2F3437" stroke-width="2"/><path d="M16 17h12M16 23h10M16 29h8" stroke="#346538" stroke-width="2" stroke-linecap="round"/><path d="M35 14l4 4-11 11-4 1 1-4 10-12Z" stroke="#2F3437" stroke-width="2"/></svg>',
+    },
+    {
+      name: 'Bento Ayam Katsu Sambal Matah',
+      cat: 'Makanan • Kuliner',
+      price: 'Rp 16.000',
+      orig: '',
+      tag: 'Pre-Order',
+      tone: 'ochre',
+      accent: '#F4ECDA',
+      svg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="9" y="13" width="30" height="22" rx="4" stroke="#2F3437" stroke-width="2"/><path d="M24 13v22M9 24h15" stroke="#956400" stroke-width="2"/><circle cx="31.5" cy="24" r="4" stroke="#2F3437" stroke-width="2"/></svg>',
+    },
+    {
+      name: 'Jasa Cetak & Jilid Makalah',
+      cat: 'Jasa • Unit Produksi',
+      price: 'Rp 5.000',
+      orig: '',
+      tag: 'Tersedia',
+      tone: 'sky',
+      accent: '#E7EEF2',
+      svg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><path d="M15 16V10h18v6" stroke="#2F3437" stroke-width="2"/><rect x="9" y="16" width="30" height="16" rx="3" stroke="#2F3437" stroke-width="2"/><rect x="15" y="26" width="18" height="12" rx="1" fill="#FDFBF7" stroke="#1F6C9F" stroke-width="2"/></svg>',
+    },
   ];
 
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><style>${SHARED_CSS}
-    body { padding: 28px 34px; background: #FDFBF7; }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid #EAEAEA; margin-bottom: 22px; }
-    .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-bottom: 22px; }
-    .banner { background: #111111; color: #FDFBF7; border-radius: 18px; padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; }
-    .flash { background: #FBF3DB; border: 1px solid #EBD9A5; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .thumb { height: 112px; border-radius: 10px; margin-bottom: 12px; display: flex; align-items: flex-end; justify-content: space-between; padding: 10px 12px; }
-    .btn { background: #111111; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; }
+    body { padding: 20px 28px; background: #FDFBF7; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #EAEAEA; margin-bottom: 16px; }
+    .hero { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .banner { background: #111111; color: #FDFBF7; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .flash { background: #FBF3DB; border: 1px solid #EBD9A5; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .thumb { height: 78px; border-radius: 10px; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; position: relative; }
+    .btn { background: #111111; color: #fff; border: none; border-radius: 8px; padding: 7px 13px; font-size: 11px; font-weight: 600; }
   </style></head><body>
     <div class="nav">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div style="width:36px;height:36px;border-radius:10px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;" class="mono">BC</div>
-        <div><div style="font-weight:700;font-size:15px;">Business Center SMK Nusantara</div><div class="mono" style="font-size:11px;color:#787774;">demo.murtix.cloud • Katalog & Pre-Order</div></div>
+      <div style="display:flex;align-items:center;gap:11px;">
+        <div style="width:34px;height:34px;border-radius:9px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;" class="mono">BC</div>
+        <div><div style="font-weight:700;font-size:14px;">Business Center SMK Nusantara</div><div class="mono" style="font-size:11px;color:#787774;">demo.murtix.cloud • Katalog & Pre-Order</div></div>
       </div>
-      <div style="display:flex;gap:10px;align-items:center;">
-        <div style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:8px 16px;font-size:12px;color:#787774;width:240px;">Cari produk, snack, jasa...</div>
-        <div style="background:#EDF3EC;color:#346538;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;">Buka • 07:00–15:30</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:7px 14px;font-size:11px;color:#787774;width:220px;">Cari produk, snack, jasa...</div>
+        <div style="background:#EDF3EC;color:#346538;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:700;">Buka • 07:00–15:30</div>
         <div class="btn">Keranjang (2)</div>
       </div>
     </div>
@@ -127,48 +181,51 @@ function buildStorefrontHtml() {
       <div class="banner">
         <div>
           <span class="badge" style="background:rgba(255,255,255,0.14);color:#FDFBF7;">Katalog Resmi Business Center</span>
-          <h1 class="serif" style="font-size:34px;line-height:1.12;margin-top:14px;font-weight:500;">Pesan produk jurusan dari HP, ambil tanpa antre saat istirahat.</h1>
+          <h1 class="serif" style="font-size:30px;line-height:1.12;margin-top:10px;font-weight:500;">Pesan produk jurusan dari HP, ambil tanpa antre saat istirahat.</h1>
         </div>
-        <div style="display:flex;gap:12px;align-items:center;margin-top:18px;">
-          <span class="mono" style="background:#FDFBF7;color:#111;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;">Kupon Aktif: FORUM10</span>
-          <span style="font-size:12px;color:#CFCBC4;">Diskon 10% • Cash Nominal Pas & QRIS</span>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:12px;">
+          <span class="mono" style="background:#FDFBF7;color:#111;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;">Kupon Aktif: FORUM10</span>
+          <span style="font-size:11px;color:#CFCBC4;">Diskon 10% • Cash Nominal Pas & QRIS</span>
         </div>
       </div>
       <div class="flash">
         <div>
           <span class="badge badge-ochre">Event Flash Sale Istirahat 1</span>
-          <h2 class="serif" style="font-size:24px;margin-top:10px;color:#111;">Promo Paket Kuliner & DKV</h2>
-          <p style="font-size:12px;color:#5B4A1E;margin-top:6px;line-height:1.5;">Berlaku otomatis untuk seluruh pesanan online sebelum pukul 12:00 WIB.</p>
+          <h2 class="serif" style="font-size:22px;margin-top:8px;color:#111;">Promo Paket Kuliner & DKV</h2>
+          <p style="font-size:11px;color:#5B4A1E;margin-top:4px;line-height:1.45;">Berlaku otomatis untuk seluruh pesanan online sebelum pukul 12:00 WIB.</p>
         </div>
-        <div style="display:flex;gap:8px;margin-top:14px;" class="mono">
-          <div style="background:#fff;padding:8px 12px;border-radius:8px;text-align:center;"><div style="font-size:18px;font-weight:700;">01</div><div style="font-size:10px;color:#787774;">JAM</div></div>
-          <div style="background:#fff;padding:8px 12px;border-radius:8px;text-align:center;"><div style="font-size:18px;font-weight:700;">42</div><div style="font-size:10px;color:#787774;">MNT</div></div>
-          <div style="background:#fff;padding:8px 12px;border-radius:8px;text-align:center;"><div style="font-size:18px;font-weight:700;">18</div><div style="font-size:10px;color:#787774;">DTK</div></div>
+        <div style="display:flex;gap:8px;margin-top:10px;" class="mono">
+          <div style="background:#fff;padding:6px 11px;border-radius:8px;text-align:center;"><div style="font-size:16px;font-weight:700;">01</div><div style="font-size:9px;color:#787774;">JAM</div></div>
+          <div style="background:#fff;padding:6px 11px;border-radius:8px;text-align:center;"><div style="font-size:16px;font-weight:700;">42</div><div style="font-size:9px;color:#787774;">MNT</div></div>
+          <div style="background:#fff;padding:6px 11px;border-radius:8px;text-align:center;"><div style="font-size:16px;font-weight:700;">18</div><div style="font-size:9px;color:#787774;">DTK</div></div>
         </div>
       </div>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:16px;">
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
       <span class="btn" style="border-radius:999px;">Semua Produk (24)</span>
-      <span style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:7px 14px;font-size:12px;">Minuman & Snack</span>
-      <span style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:7px 14px;font-size:12px;">Merchandise DKV</span>
-      <span style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:7px 14px;font-size:12px;">ATK & Jasa Cetak</span>
-      <span style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:7px 14px;font-size:12px;">Pre-Order Makan Siang</span>
+      <span style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:6px 13px;font-size:11px;">Minuman & Snack</span>
+      <span style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:6px 13px;font-size:11px;">Merchandise DKV</span>
+      <span style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:6px 13px;font-size:11px;">ATK & Jasa Cetak</span>
+      <span style="background:#fff;border:1px solid #EAEAEA;border-radius:999px;padding:6px 13px;font-size:11px;">Pre-Order Makan Siang</span>
     </div>
     <div class="grid">
       ${products.map((p) => `
-        <div class="card" style="padding:14px;">
+        <div class="card" style="padding:11px 12px;">
           <div class="thumb" style="background:${p.accent};">
-            <span class="badge badge-${p.tone}">${p.tag}</span>
-            <span class="mono" style="font-size:10px;color:#2F3437;background:rgba(255,255,255,0.85);padding:3px 8px;border-radius:6px;">Tersedia</span>
-          </div>
-          <div style="font-size:11px;color:#787774;">${p.cat}</div>
-          <div style="font-size:14px;font-weight:700;margin-top:3px;color:#111;">${p.name}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
-            <div>
-              <span class="mono" style="font-size:15px;font-weight:700;">${p.price}</span>
-              ${p.orig ? `<span class="mono" style="font-size:11px;color:#787774;text-decoration:line-through;margin-left:6px;">${p.orig}</span>` : ''}
+            <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+              <span class="badge badge-${p.tone}" style="font-size:10px;padding:3px 8px;">${p.tag}</span>
+              <span class="mono" style="font-size:9.5px;color:#2F3437;background:rgba(255,255,255,0.88);padding:2px 7px;border-radius:5px;width:fit-content;">Tersedia</span>
             </div>
-            <span class="btn" style="padding:6px 12px;font-size:11px;">+ Tambah</span>
+            <div style="opacity:0.85;">${p.svg}</div>
+          </div>
+          <div style="font-size:10.5px;color:#787774;">${p.cat}</div>
+          <div style="font-size:13px;font-weight:700;margin-top:2px;color:#111;">${p.name}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;">
+            <div>
+              <span class="mono" style="font-size:14px;font-weight:700;">${p.price}</span>
+              ${p.orig ? `<span class="mono" style="font-size:10.5px;color:#787774;text-decoration:line-through;margin-left:5px;">${p.orig}</span>` : ''}
+            </div>
+            <span class="btn" style="padding:5px 10px;font-size:10.5px;">+ Tambah</span>
           </div>
         </div>
       `).join('')}
@@ -238,17 +295,19 @@ function buildAdminDashboardHtml() {
     { code: 'MX-2611-083', buyer: 'Pak Hendra Wijaya', items: '2x Bento Ayam Katsu', pay: 'QRIS • Terverifikasi', total: 'Rp 32.000', status: 'Diproses', tone: 'ochre' },
     { code: 'MX-2611-082', buyer: 'Nadia Putri (XI PM 1)', items: 'Tote Bag Kanvas DKV', pay: 'QRIS • Lunas', total: 'Rp 38.000', status: 'Siap Diambil', tone: 'sky' },
     { code: 'MX-2611-081', buyer: 'Budi Santoso (XII PM 2)', items: 'Paket ATK Ujian', pay: 'CASH (Uang Pas)', total: 'Rp 15.000', status: 'Selesai', tone: 'sage' },
+    { code: 'MX-2611-080', buyer: 'Rina Kusuma (XI AKL)', items: 'Jasa Cetak & Jilid Makalah', pay: 'QRIS • Lunas', total: 'Rp 10.000', status: 'Selesai', tone: 'sage' },
+    { code: 'MX-2611-079', buyer: 'Pak Agus Salim', items: '2x Es Kopi Susu Gula Aren', pay: 'CASH (20rb → Uang Pas)', total: 'Rp 20.000', status: 'Selesai', tone: 'sage' },
   ];
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><style>${SHARED_CSS}
     body { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; background: #F7F6F3; }
     .side { background: #111111; color: #FDFBF7; padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; }
     .nav-item { padding: 9px 12px; border-radius: 8px; font-size: 12px; color: #A9A8A4; margin-bottom: 4px; }
     .nav-active { background: rgba(255,255,255,0.12); color: #FDFBF7; font-weight: 600; }
-    .main { padding: 24px 28px; }
-    .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 20px; }
+    .main { padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 16px; }
     table { width: 100%; border-collapse: collapse; }
     th { text-align: left; font-size: 11px; color: #787774; text-transform: uppercase; padding: 10px 14px; border-bottom: 1px solid #EAEAEA; background: #FBFBFA; }
-    td { font-size: 12px; padding: 12px 14px; border-bottom: 1px solid #EAEAEA; }
+    td { font-size: 12px; padding: 11px 14px; border-bottom: 1px solid #EAEAEA; }
   </style></head><body>
     <aside class="side">
       <div>
@@ -270,42 +329,54 @@ function buildAdminDashboardHtml() {
       </div>
     </aside>
     <main class="main">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <h1 class="serif" style="font-size:28px;font-weight:500;">Pesanan Masuk Real-Time</h1>
-          <div style="font-size:12px;color:#787774;">Business Center SMK Nusantara • demo.murtix.cloud</div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h1 class="serif" style="font-size:28px;font-weight:500;">Pesanan Masuk Real-Time</h1>
+            <div style="font-size:12px;color:#787774;">Business Center SMK Nusantara • demo.murtix.cloud</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <span class="badge badge-sage">● 1 Pesanan Baru</span>
+            <span style="background:#111;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;">Cetak Rekap Shift</span>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;">
-          <span class="badge badge-sage">● 1 Pesanan Baru</span>
-          <span style="background:#111;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;">Cetak Rekap Shift</span>
+        <div class="kpi">
+          <div class="card" style="padding:14px;"><div style="font-size:11px;color:#787774;">Omzet Hari Ini</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">Rp 1.482.500</div><div style="font-size:11px;color:#346538;margin-top:4px;">+18% dari kemarin</div></div>
+          <div class="card" style="padding:14px;"><div style="font-size:11px;color:#787774;">Total Pesanan</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">64 Order</div><div style="font-size:11px;color:#787774;margin-top:4px;">38 QRIS • 26 Cash</div></div>
+          <div class="card" style="padding:14px;"><div style="font-size:11px;color:#787774;">Kupon FORUM10</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">19 Dipakai</div><div style="font-size:11px;color:#1F6C9F;margin-top:4px;">Konversi 74%</div></div>
+          <div class="card" style="padding:14px;"><div style="font-size:11px;color:#787774;">Live Chat Aktif</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">3 Obrolan</div><div style="font-size:11px;color:#956400;margin-top:4px;">Respon rata-rata 1 mnt</div></div>
+        </div>
+        <div class="card" style="overflow:hidden;">
+          <div style="padding:12px 16px;border-bottom:1px solid #EAEAEA;display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">Antrean Pesanan Aktif</strong>
+            <span class="mono" style="font-size:11px;color:#787774;">Auto-sync Reverb • Tanpa refresh</span>
+          </div>
+          <table>
+            <thead><tr><th>Kode</th><th>Pemesan</th><th>Item</th><th>Pembayaran</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              ${orders.map((o) => `
+                <tr>
+                  <td class="mono" style="font-weight:700;">${o.code}</td>
+                  <td style="font-weight:600;">${o.buyer}</td>
+                  <td style="color:#555;">${o.items}</td>
+                  <td style="font-size:11px;color:#555;">${o.pay}</td>
+                  <td class="mono" style="font-weight:700;">${o.total}</td>
+                  <td><span class="badge badge-${o.tone}">${o.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="kpi">
-        <div class="card" style="padding:14px;"><div style="font-size:11px;color:#787774;">Omzet Hari Ini</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">Rp 1.482.500</div><div style="font-size:11px;color:#346538;margin-top:4px;">+18% dari kemarin</div></div>
-        <div class="card" style="padding:14px;"><div style="font-size:11px;color:#787774;">Total Pesanan</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">64 Order</div><div style="font-size:11px;color:#787774;margin-top:4px;">38 QRIS • 26 Cash</div></div>
-        <div class="card" style="padding:14px;"><div style="font-size:11px;color:#787774;">Kupon FORUM10</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">19 Dipakai</div><div style="font-size:11px;color:#1F6C9F;margin-top:4px;">Konversi 74%</div></div>
-        <div class="card" style="padding:14px;"><div style="font-size:11px;color:#787774;">Live Chat Aktif</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">3 Obrolan</div><div style="font-size:11px;color:#956400;margin-top:4px;">Respon rata-rata 1 mnt</div></div>
-      </div>
-      <div class="card" style="overflow:hidden;">
-        <div style="padding:14px 16px;border-bottom:1px solid #EAEAEA;display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;">Antrean Pesanan Aktif</strong>
-          <span class="mono" style="font-size:11px;color:#787774;">Auto-sync Reverb • Tanpa refresh</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+        <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:11px;color:#787774;">Petugas Piket Aktif</div><div style="font-size:13px;font-weight:700;margin-top:2px;">Shift 1 • Kelompok XI PM 2 (Terverifikasi)</div></div>
+          <span class="badge badge-sky">Device Lock</span>
         </div>
-        <table>
-          <thead><tr><th>Kode</th><th>Pemesan</th><th>Item</th><th>Pembayaran</th><th>Total</th><th>Status</th></tr></thead>
-          <tbody>
-            ${orders.map((o) => `
-              <tr>
-                <td class="mono" style="font-weight:700;">${o.code}</td>
-                <td style="font-weight:600;">${o.buyer}</td>
-                <td style="color:#555;">${o.items}</td>
-                <td style="font-size:11px;color:#555;">${o.pay}</td>
-                <td class="mono" style="font-weight:700;">${o.total}</td>
-                <td><span class="badge badge-${o.tone}">${o.status}</span></td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+        <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:11px;color:#787774;">Pesan Live Chat Terbaru</div><div style="font-size:13px;font-weight:600;margin-top:2px;">Ibu Ratna: &ldquo;Kopi less sugar ya, ambil jam 10.00&rdquo;</div></div>
+          <span class="badge badge-ochre">Balas</span>
+        </div>
       </div>
     </main>
   </body></html>`;
@@ -318,83 +389,90 @@ function buildAdminReportsHtml() {
     { rank: '03', name: 'Tote Bag Kanvas DKV', cat: 'Merchandise', partner: 'Jurusan DKV', sold: '46', rev: 'Rp 1.748.000', share: '17.3%' },
     { rank: '04', name: 'Risoles Mayo Isi 3', cat: 'Snack', partner: 'Mitra UMKM', sold: '195', rev: 'Rp 1.560.000', share: '15.5%' },
     { rank: '05', name: 'Paket ATK Ujian Lengkap', cat: 'ATK', partner: 'Jurusan Pemasaran', sold: '98', rev: 'Rp 1.470.000', share: '14.6%' },
+    { rank: '06', name: 'Jasa Cetak & Jilid Makalah', cat: 'Jasa', partner: 'Unit Produksi', sold: '111', rev: 'Rp 554.000', share: '5.5%' },
   ];
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><style>${SHARED_CSS}
-    body { padding: 26px 32px; background: #FDFBF7; }
-    .bars { display: flex; align-items: flex-end; gap: 14px; height: 120px; padding-top: 12px; }
+    body { padding: 24px 30px; background: #FDFBF7; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; }
+    .bars { display: flex; align-items: flex-end; gap: 14px; height: 118px; padding-top: 12px; }
     .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
     .bar { width: 100%; border-radius: 6px 6px 2px 2px; background: #111111; }
     table { width: 100%; border-collapse: collapse; }
     th { text-align: left; font-size: 11px; color: #787774; text-transform: uppercase; padding: 10px 14px; border-bottom: 1px solid #EAEAEA; background: #F7F6F3; }
     td { font-size: 12px; padding: 10px 14px; border-bottom: 1px solid #EAEAEA; }
   </style></head><body>
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;">
-      <div>
-        <span class="badge badge-sage">Laporan Analitik & LPJ</span>
-        <h1 class="serif" style="font-size:30px;font-weight:500;margin-top:8px;">Kinerja Penjualan Produk — Periode November</h1>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <span style="background:#EDF3EC;color:#346538;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;">Export Excel (.xlsx)</span>
-        <span style="background:#111111;color:#FDFBF7;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;">Export PDF Siap LPJ</span>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px;">
-      <div class="card" style="padding:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;">Tren Omzet 7 Hari Terakhir</strong>
-          <span class="mono" style="font-size:12px;font-weight:700;color:#346538;">Total Rp 10.084.000</span>
-        </div>
-        <div class="bars">
-          ${[52, 68, 61, 84, 79, 95, 88].map((h, i) => `
-            <div class="bar-wrap">
-              <div class="bar" style="height:${h}%;background:${i === 5 ? '#346538' : '#2F3437'};"></div>
-              <span class="mono" style="font-size:10px;color:#787774;">H-${7 - i}</span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-      <div class="card" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
-        <strong style="font-size:13px;">Komposisi Metode Pembayaran</strong>
-        <div style="margin:12px 0;">
-          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>QRIS Resmi Sekolah</span><strong class="mono">62% (Rp 6.252.080)</strong></div>
-          <div style="height:10px;background:#F7F6F3;border-radius:999px;overflow:hidden;"><div style="width:62%;height:100%;background:#1F6C9F;"></div></div>
-        </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;">
         <div>
-          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>Tunai (Cash Nominal Pas)</span><strong class="mono">38% (Rp 3.831.920)</strong></div>
-          <div style="height:10px;background:#F7F6F3;border-radius:999px;overflow:hidden;"><div style="width:38%;height:100%;background:#346538;"></div></div>
+          <span class="badge badge-sage">Laporan Analitik & LPJ</span>
+          <h1 class="serif" style="font-size:29px;font-weight:500;margin-top:7px;">Kinerja Penjualan Produk — Periode November</h1>
         </div>
-        <div style="font-size:11px;color:#787774;border-top:1px solid #EAEAEA;padding-top:10px;">Format PDF mencakup ringkasan omzet, metode bayar & tanda tangan Kepala BC.</div>
+        <div style="display:flex;gap:8px;">
+          <span style="background:#EDF3EC;color:#346538;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;">Export Excel (.xlsx)</span>
+          <span style="background:#111111;color:#FDFBF7;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;">Export PDF Siap LPJ</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:16px;">
+        <div class="card" style="padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">Tren Omzet 7 Hari Terakhir</strong>
+            <span class="mono" style="font-size:12px;font-weight:700;color:#346538;">Total Rp 10.084.000</span>
+          </div>
+          <div class="bars">
+            ${[52, 68, 61, 84, 79, 95, 88].map((h, i) => `
+              <div class="bar-wrap">
+                <div class="bar" style="height:${h}%;background:${i === 5 ? '#346538' : '#2F3437'};"></div>
+                <span class="mono" style="font-size:10px;color:#787774;">H-${7 - i}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
+          <strong style="font-size:13px;">Komposisi Metode Pembayaran</strong>
+          <div style="margin:10px 0;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>QRIS Resmi Sekolah</span><strong class="mono">62% (Rp 6.252.080)</strong></div>
+            <div style="height:10px;background:#F7F6F3;border-radius:999px;overflow:hidden;"><div style="width:62%;height:100%;background:#1F6C9F;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>Tunai (Cash Nominal Pas)</span><strong class="mono">38% (Rp 3.831.920)</strong></div>
+            <div style="height:10px;background:#F7F6F3;border-radius:999px;overflow:hidden;"><div style="width:38%;height:100%;background:#346538;"></div></div>
+          </div>
+          <div style="font-size:11px;color:#787774;border-top:1px solid #EAEAEA;padding-top:8px;">Format PDF mencakup ringkasan omzet, metode bayar & tanda tangan Kepala BC.</div>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden;">
+        <table>
+          <thead><tr><th>Rank</th><th>Produk</th><th>Kategori</th><th>Mitra / Jurusan</th><th>Terjual</th><th>Omzet</th><th>Kontribusi</th></tr></thead>
+          <tbody>
+            ${rows.map((r) => `
+              <tr>
+                <td class="mono" style="font-weight:700;color:#787774;">${r.rank}</td>
+                <td style="font-weight:600;">${r.name}</td>
+                <td>${r.cat}</td>
+                <td style="color:#555;">${r.partner}</td>
+                <td class="mono" style="font-weight:600;">${r.sold} pcs</td>
+                <td class="mono" style="font-weight:700;">${r.rev}</td>
+                <td><span class="badge badge-sky mono">${r.share}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
       </div>
     </div>
-    <div class="card" style="overflow:hidden;">
-      <table>
-        <thead><tr><th>Rank</th><th>Produk</th><th>Kategori</th><th>Mitra / Jurusan</th><th>Terjual</th><th>Omzet</th><th>Kontribusi</th></tr></thead>
-        <tbody>
-          ${rows.map((r) => `
-            <tr>
-              <td class="mono" style="font-weight:700;color:#787774;">${r.rank}</td>
-              <td style="font-weight:600;">${r.name}</td>
-              <td>${r.cat}</td>
-              <td style="color:#555;">${r.partner}</td>
-              <td class="mono" style="font-weight:600;">${r.sold} pcs</td>
-              <td class="mono" style="font-weight:700;">${r.rev}</td>
-              <td><span class="badge badge-sky mono">${r.share}</span></td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #EAEAEA;padding-top:12px;font-size:11px;color:#787774;">
+      <span>Total 840 item terjual dari 6 produk aktif • Tanpa metrik stok gudang</span>
+      <span class="mono" style="color:#111;font-weight:700;">Kontribusi 100.0% • Rp 10.084.000</span>
     </div>
   </body></html>`;
 }
 
 function buildMurtixLandingHtml() {
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><style>${SHARED_CSS}
-    body { padding: 26px 32px; background: #FDFBF7; }
-    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: center; margin-top: 22px; }
+    body { padding: 24px 30px; background: #FDFBF7; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; }
+    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: center; }
     .field { border: 1px solid #EAEAEA; border-radius: 10px; padding: 10px 12px; font-size: 12px; background: #FDFBF7; margin-top: 5px; }
   </style></head><body>
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EAEAEA;padding-bottom:14px;">
-      <div style="display:flex;align-items:center;gap:10px;"><div class="mono" style="width:32px;height:32px;border-radius:8px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">MX</div><strong style="font-size:14px;">Murtix Cloud</strong></div>
+      <div style="display:flex;align-items:center;gap:10px;"><div class="mono" style="width:32px;height:32px;border-radius:8px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">MX</div><strong style="font-size:15px;">Murtix Cloud</strong></div>
       <div style="display:flex;gap:14px;font-size:12px;color:#787774;align-items:center;"><span>Fitur</span><span>Harga</span><span>Demo</span><span style="background:#111;color:#fff;padding:7px 14px;border-radius:999px;font-weight:600;">Daftar Gratis 14 Hari</span></div>
     </div>
     <div class="grid">
@@ -410,15 +488,19 @@ function buildMurtixLandingHtml() {
       <div class="card" style="padding:20px;">
         <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Pendaftaran Instan Sekolah</div>
         <div style="margin-bottom:10px;"><label style="font-size:11px;font-weight:600;color:#787774;">Nama Sekolah</label><div class="field">SMK Negeri 1 Kendal</div></div>
-        <div style="margin-bottom:10px;"><label style="font-size:11px;font-weight:600;color:#787774;">Alamat Subdomain</label><div class="field mono" style="display:flex;justify-content:space-between;"><span>smkn1kendal.murtix.cloud</span><span style="color:#346538;font-weight:700;">Tersedia ✓</span></div></div>
+        <div style="margin-bottom:10px;"><label style="font-size:11px;font-weight:600;color:#787774;">Alamat Subdomain</label><div class="field mono" style="display:flex;justify-content:space-between;"><span>smkn1kendal.murtix.cloud</span><span style="color:#346538;font-weight:700;">Tersedia</span></div></div>
         <div style="margin-bottom:12px;"><label style="font-size:11px;font-weight:600;color:#787774;">Kode Rombongan Kolektif</label><div class="field mono" style="background:#EDF3EC;border-color:#B7D4B9;color:#346538;font-weight:700;">FORUMJATENG — Diskon Rp 500rb Aktif!</div></div>
         <div style="background:#111;color:#fff;border-radius:10px;padding:11px;text-align:center;font-size:12px;font-weight:700;">Aktifkan Trial 14 Hari Sekarang</div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;">
-      <div class="card" style="padding:16px;"><div class="mono" style="font-size:11px;color:#346538;font-weight:700;">STARTER</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:4px;">Rp 500.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">40 produk • 2 admin • Cash & QRIS • Promo Kolektif</div></div>
-      <div class="card" style="padding:16px;border-color:#111;"><div class="mono" style="font-size:11px;color:#1F6C9F;font-weight:700;">STANDAR • POPULER</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:4px;">Rp 1.050.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">Unlimited • Kupon & Flash Sale • Domain .sch.id • Excel</div></div>
-      <div class="card" style="padding:16px;"><div class="mono" style="font-size:11px;color:#956400;font-weight:700;">ENTERPRISE</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:4px;">Rp 2.100.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">White-Label • LiveChat • PDF LPJ • Gratis Domain .com</div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <div class="card" style="padding:16px;"><div class="mono" style="font-size:11px;color:#346538;font-weight:700;">STARTER</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 500.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">40 produk • 2 admin • Cash & QRIS • Promo Kolektif</div></div>
+      <div class="card" style="padding:16px;border-color:#111;"><div class="mono" style="font-size:11px;color:#1F6C9F;font-weight:700;">STANDAR • POPULER</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 1.050.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">Unlimited • Kupon & Flash Sale • Domain .sch.id • Excel</div></div>
+      <div class="card" style="padding:16px;"><div class="mono" style="font-size:11px;color:#956400;font-weight:700;">ENTERPRISE</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 2.100.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">White-Label • LiveChat • PDF LPJ • Gratis Domain .com</div></div>
+    </div>
+    <div class="card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:#F7F6F3;">
+      <div style="font-size:12px;font-weight:600;color:#2F3437;">Isolasi SQLite WAL Per Sekolah • Invoice BOS/RKAS Resmi • Perpanjangan Tahun Ke-2 Independen</div>
+      <span class="badge badge-sage">Murtix Group</span>
     </div>
   </body></html>`;
 }
@@ -429,38 +511,42 @@ function buildConsoleHtml() {
     { slug: 'smkn1kendal', plan: 'Starter', status: 'Trial 14h', group: 'FORUMJATENG (3/3)', db: 'smkn1kendal.sqlite', disk: '4.2 MB', tone: 'sky' },
     { slug: 'smkn2solo', plan: 'Standar', status: 'Aktif', group: 'FORUMJATENG (3/3)', db: 'smkn2solo.sqlite', disk: '11.8 MB', tone: 'sage' },
     { slug: 'smkbhakti', plan: 'Starter', status: 'Trial 14h', group: 'FORUMJATENG (3/3)', db: 'smkbhakti.sqlite', disk: '3.9 MB', tone: 'sky' },
+    { slug: 'smkn1pati', plan: 'Standar', status: 'Aktif', group: 'PATI-01 (3/3)', db: 'smkn1pati.sqlite', disk: '9.4 MB', tone: 'sage' },
+    { slug: 'smkmuh1mlg', plan: 'Enterprise', status: 'Aktif', group: 'MANDIRI', db: 'smkmuh1mlg.sqlite', disk: '24.1 MB', tone: 'sage' },
   ];
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><style>${SHARED_CSS}
-    body { padding: 24px 28px; background: #F7F6F3; }
+    body { padding: 24px 28px; background: #F7F6F3; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; }
     table { width: 100%; border-collapse: collapse; }
-    th { text-align: left; font-size: 10px; color: #787774; text-transform: uppercase; padding: 9px 12px; border-bottom: 1px solid #EAEAEA; background: #FBFBFA; }
-    td { font-size: 11px; padding: 11px 12px; border-bottom: 1px solid #EAEAEA; }
+    th { text-align: left; font-size: 10px; color: #787774; text-transform: uppercase; padding: 10px 12px; border-bottom: 1px solid #EAEAEA; background: #FBFBFA; }
+    td { font-size: 11.5px; padding: 11px 12px; border-bottom: 1px solid #EAEAEA; }
   </style></head><body>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <div><span class="badge badge-sky">Developer Console • Terisolasi</span><h1 class="serif" style="font-size:26px;font-weight:500;margin-top:6px;">Manajemen Tenant & Rombongan</h1></div>
-      <div class="mono" style="font-size:11px;color:#346538;background:#EDF3EC;padding:6px 12px;border-radius:8px;font-weight:700;">console.murtix.cloud</div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
-      <div class="card" style="padding:12px;"><div style="font-size:10px;color:#787774;">Tenant Aktif & Trial</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:4px;">12 Sekolah</div></div>
-      <div class="card" style="padding:12px;"><div style="font-size:10px;color:#787774;">Kode FORUMJATENG</div><div class="mono" style="font-size:20px;font-weight:700;color:#346538;margin-top:4px;">Diskon Aktif</div></div>
-      <div class="card" style="padding:12px;"><div style="font-size:10px;color:#787774;">Isolasi Database</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:4px;">100% WAL</div></div>
-    </div>
-    <div class="card" style="overflow:hidden;">
-      <table>
-        <thead><tr><th>Subdomain</th><th>Paket</th><th>Status</th><th>Rombongan</th><th>Database SQLite</th><th>Disk</th></tr></thead>
-        <tbody>
-          ${tenants.map((t) => `
-            <tr>
-              <td class="mono" style="font-weight:700;">${t.slug}.murtix.cloud</td>
-              <td>${t.plan}</td>
-              <td><span class="badge badge-${t.tone}">${t.status}</span></td>
-              <td class="mono" style="color:#346538;font-weight:600;">${t.group}</td>
-              <td class="mono" style="color:#787774;">tenants/${t.db}</td>
-              <td class="mono">${t.disk}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div><span class="badge badge-sky">Developer Console • Terisolasi</span><h1 class="serif" style="font-size:27px;font-weight:500;margin-top:6px;">Manajemen Tenant & Rombongan</h1></div>
+        <div class="mono" style="font-size:11px;color:#346538;background:#EDF3EC;padding:6px 12px;border-radius:8px;font-weight:700;">console.murtix.cloud</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+        <div class="card" style="padding:14px;"><div style="font-size:10.5px;color:#787774;">Tenant Aktif & Trial</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">12 Sekolah</div></div>
+        <div class="card" style="padding:14px;"><div style="font-size:10.5px;color:#787774;">Kode FORUMJATENG</div><div class="mono" style="font-size:21px;font-weight:700;color:#346538;margin-top:4px;">Diskon Aktif</div></div>
+        <div class="card" style="padding:14px;"><div style="font-size:10.5px;color:#787774;">Isolasi Database</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">100% WAL</div></div>
+      </div>
+      <div class="card" style="overflow:hidden;">
+        <table>
+          <thead><tr><th>Subdomain</th><th>Paket</th><th>Status</th><th>Rombongan</th><th>Database SQLite</th><th>Disk</th></tr></thead>
+          <tbody>
+            ${tenants.map((t) => `
+              <tr>
+                <td class="mono" style="font-weight:700;">${t.slug}.murtix.cloud</td>
+                <td>${t.plan}</td>
+                <td><span class="badge badge-${t.tone}">${t.status}</span></td>
+                <td class="mono" style="color:#346538;font-weight:600;">${t.group}</td>
+                <td class="mono" style="color:#787774;">tenants/${t.db}</td>
+                <td class="mono">${t.disk}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;">
       <div class="card" style="padding:16px;">
@@ -480,25 +566,33 @@ function buildConsoleHtml() {
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const chromeBin = resolveChrome();
-  const forceLive = process.argv.includes('--live');
+  const requireLive = process.argv.includes('--live');
+  const includeLiveDemo = process.argv.includes('--live-demo');
 
-  const demoLive = forceLive || (await isMurtixLive('https://demo.murtix.cloud'));
-  const landingLive = forceLive || (await isMurtixLive('https://murtix.cloud'));
+  const demoLive = await isMurtixLive('https://demo.murtix.cloud');
+  const landingLive = await isMurtixLive('https://murtix.cloud');
 
   console.log(`Browser: ${chromeBin}`);
   console.log(`Live status -> murtix.cloud: ${landingLive}, demo.murtix.cloud: ${demoLive}`);
 
-  if (demoLive) {
-    captureUrl(chromeBin, 'https://demo.murtix.cloud', path.join(OUT_DIR, 'storefront.png'), 1280, 800, 2);
-    captureUrl(chromeBin, 'https://demo.murtix.cloud', path.join(OUT_DIR, 'checkout.png'), 390, 760, 2);
+  if (requireLive && !landingLive) {
+    throw new Error(
+      `Mode --live gagal: https://murtix.cloud belum menyajikan Murtix Cloud. Screenshot lama dipertahankan aman.`
+    );
+  }
+
+  // demo.murtix.cloud renders an animated splash overlay on cold headless visits; use clean 2x studio renders unless --live-demo is explicitly requested
+  if (includeLiveDemo && demoLive) {
+    captureUrl(chromeBin, 'https://demo.murtix.cloud', path.join(OUT_DIR, 'storefront.png'), 1280, 760, 2);
+    captureUrl(chromeBin, 'https://demo.murtix.cloud/cart', path.join(OUT_DIR, 'checkout.png'), 500, 960, 2);
   } else {
-    captureHtml(chromeBin, buildStorefrontHtml(), path.join(OUT_DIR, 'storefront.png'), 1280, 800);
+    captureHtml(chromeBin, buildStorefrontHtml(), path.join(OUT_DIR, 'storefront.png'), 1280, 760);
     captureHtml(chromeBin, buildCheckoutMobileHtml(), path.join(OUT_DIR, 'checkout.png'), 500, 960);
   }
 
-  // Admin & Reports require authenticated session; use clean sanitized studio renders unless explicitly captured via auth
-  captureHtml(chromeBin, buildAdminDashboardHtml(), path.join(OUT_DIR, 'admin-dashboard.png'), 1280, 800);
-  captureHtml(chromeBin, buildAdminReportsHtml(), path.join(OUT_DIR, 'admin-reports.png'), 1280, 800);
+  // Admin, Reports & Console require authenticated sessions; use clean sanitized 2x studio renders
+  captureHtml(chromeBin, buildAdminDashboardHtml(), path.join(OUT_DIR, 'admin-dashboard.png'), 1280, 760);
+  captureHtml(chromeBin, buildAdminReportsHtml(), path.join(OUT_DIR, 'admin-reports.png'), 1280, 760);
 
   if (landingLive) {
     captureUrl(chromeBin, 'https://murtix.cloud', path.join(OUT_DIR, 'murtix-landing.png'), 1120, 840, 2);

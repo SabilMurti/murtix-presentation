@@ -108,47 +108,47 @@ export function SlideCover({ onGoToSlide }) {
 /* ─── SLIDE 2: Origin Story & Collaboration with Pak Umar ─── */
 export function SlideOriginStory() {
   return (
-    <div className="flex flex-col justify-between gap-7 h-full">
-      <div className="space-y-3">
+    <div className="flex flex-col justify-between gap-4 lg:gap-5 h-full">
+      <div className="space-y-2">
         <div className="stagger-item">
           <PastelTag tone="sky">Latar Belakang &amp; Evolusi Produk</PastelTag>
         </div>
         <h2
           className="stagger-item font-editorial max-w-5xl text-[#111111]"
-          style={{ fontSize: 'clamp(2rem, 3.8vw, 3.35rem)' }}
+          style={{ fontSize: 'clamp(1.85rem, 3.4vw, 3.1rem)' }}
         >
           Dari diskusi jujur bersama Pak Umar hingga lahirnya{' '}
           <span className="italic">Murtix Cloud.</span>
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-auto">
         {ORIGIN_MILESTONES.map((item, idx) => (
-          <DoubleBezel key={item.phase} className="stagger-item" innerClassName="p-5 flex flex-col justify-between gap-4">
-            <div className="space-y-3">
+          <DoubleBezel key={item.phase} className="stagger-item" innerClassName="p-4 lg:p-4.5 flex flex-col justify-between gap-3">
+            <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <PastelTag tone={item.tone}>{item.phase}</PastelTag>
                 <span className="font-mono text-xs text-[#787774] tabular-nums-strict">
                   0{idx + 1}
                 </span>
               </div>
-              <h3 className="text-base font-semibold tracking-tight text-[#111111] leading-snug">
+              <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] leading-snug">
                 {item.title}
               </h3>
-              <p className="text-sm leading-relaxed text-[#787774]">{item.body}</p>
+              <p className="text-[13px] leading-relaxed text-[#787774]">{item.body}</p>
             </div>
             <div className="h-[2px] w-10 bg-[#EAEAEA]" />
           </DoubleBezel>
         ))}
       </div>
 
-      <DoubleBezel className="stagger-item" innerClassName="px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#F7F6F3]">
-        <blockquote className="font-editorial italic text-lg md:text-xl text-[#111111] max-w-3xl">
+      <DoubleBezel className="stagger-item" innerClassName="px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3.5 bg-[#F7F6F3]">
+        <blockquote className="font-editorial italic text-base md:text-lg text-[#111111] max-w-3xl">
           &ldquo;Bagaimana caranya biaya tetap serendah patungan Rp 500–600 ribu per tahun, tetapi
           setiap sekolah langsung berdiri sendiri tanpa saling tunggu dan tanpa drama perpanjangan
           tahun kedua?&rdquo;
         </blockquote>
-        <div className="shrink-0 flex items-center gap-3 border-t md:border-t-0 md:border-l border-[#EAEAEA] pt-3 md:pt-0 md:pl-5">
+        <div className="shrink-0 flex items-center gap-3 border-t md:border-t-0 md:border-l border-[#EAEAEA] pt-2.5 md:pt-0 md:pl-5">
           <div>
             <p className="font-mono text-xs font-semibold text-[#346538]">JAWABAN ARSITEKTUR</p>
             <p className="text-xs text-[#2F3437] mt-0.5">
@@ -166,48 +166,48 @@ export function SlideRealityBento() {
   const icons = [DeviceMobile, Receipt, UsersThree, HandCoins];
 
   return (
-    <div className="flex flex-col justify-between gap-6 h-full">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-2.5">
+    <div className="flex flex-col justify-between gap-4 h-full">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div className="space-y-1.5">
           <div className="stagger-item">
             <PastelTag tone="rose">Kondisi Lapangan</PastelTag>
           </div>
           <h2
             className="stagger-item font-editorial max-w-4xl text-[#111111]"
-            style={{ fontSize: 'clamp(1.95rem, 3.6vw, 3.15rem)' }}
+            style={{ fontSize: 'clamp(1.75rem, 3.1vw, 2.85rem)' }}
           >
             Empat hambatan harian yang dialami pengelola Business Center SMK.
           </h2>
         </div>
-        <p className="stagger-item text-sm text-[#787774] max-w-xs">
+        <p className="stagger-item text-xs md:text-sm text-[#787774] max-w-xs">
           Bukan asumsi dari luar — seluruh fitur kami diturunkan langsung dari kendala transaksi
           harian di ruang praktik.
         </p>
       </div>
 
       {/* Mathematically verified gapless 12-col dense bento: Row 1 (7+5=12), Row 2 (5+7=12) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 grid-flow-dense gap-4 my-auto">
+      <div className="grid grid-cols-1 md:grid-cols-12 grid-flow-dense gap-3.5 my-auto">
         {REALITY_PROBLEMS.map((prob, idx) => {
           const Icon = icons[idx];
           return (
             <DoubleBezel
               key={prob.id}
               className={`stagger-item ${prob.span}`}
-              innerClassName="p-6 flex flex-col justify-between gap-4"
+              innerClassName="p-4 lg:p-5 flex flex-col justify-between gap-3"
             >
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <PastelTag tone={prob.tone}>{prob.tag}</PastelTag>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#EAEAEA] bg-[#FDFBF7] text-[#111111]">
-                    <Icon size={18} weight="bold" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#EAEAEA] bg-[#FDFBF7] text-[#111111]">
+                    <Icon size={16} weight="bold" />
                   </div>
                 </div>
-                <h3 className="text-lg font-semibold tracking-tight text-[#111111]">
+                <h3 className="text-base font-semibold tracking-tight text-[#111111]">
                   {prob.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#787774]">{prob.description}</p>
+                <p className="text-[13px] leading-relaxed text-[#787774]">{prob.description}</p>
               </div>
-              <div className="border-t border-[#EAEAEA] pt-3 font-mono text-[11px] font-medium text-[#2F3437]">
+              <div className="border-t border-[#EAEAEA] pt-2.5 font-mono text-[11px] font-medium text-[#2F3437]">
                 {prob.metric}
               </div>
             </DoubleBezel>
@@ -319,41 +319,41 @@ export function SlidePhilosophy() {
 /* ─── SLIDE 5: Screenshot Showcase — Storefront & Checkout ─── */
 export function SlideShowcaseStorefront({ onInspect }) {
   return (
-    <div className="flex flex-col justify-between gap-5 h-full">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div className="space-y-2">
+    <div className="flex flex-col justify-between gap-3.5 h-full">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5">
+        <div className="space-y-1.5">
           <div className="stagger-item">
             <PastelTag tone="sky">Tampilan Pembeli</PastelTag>
           </div>
           <h2
             className="stagger-item font-editorial max-w-4xl text-[#111111]"
-            style={{ fontSize: 'clamp(1.85rem, 3.3vw, 2.9rem)' }}
+            style={{ fontSize: 'clamp(1.65rem, 2.9vw, 2.6rem)' }}
           >
             Etalase bersih &amp; checkout di HP selesai di bawah 30 detik.
           </h2>
         </div>
-        <div className="stagger-item flex flex-wrap gap-2">
+        <div className="stagger-item flex flex-wrap gap-1.5">
           <PastelTag tone="neutral">Varian Dinamis</PastelTag>
           <PastelTag tone="sage">Cash Nominal Wajib</PastelTag>
           <PastelTag tone="ochre">QRIS Resmi</PastelTag>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
-        <div className="stagger-item lg:col-span-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center my-auto">
+        <div className="stagger-item lg:col-span-7">
           <FauxOsWindow
             url="https://demo.murtix.cloud"
             title="Etalase Produk & Kategori Mitra Jurusan"
-            caption="Klik untuk memperbesar di proyektor"
+            caption="Klik untuk memperbesar"
             src={SCREENSHOT_ASSETS.storefront}
             alt="Tangkapan layar etalase Murtix Cloud"
-            aspectClass="aspect-[16/10]"
+            aspectClass="aspect-[16/9.5]"
             onInspect={onInspect}
           />
         </div>
 
-        <div className="stagger-item lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-center gap-4">
-          <div className="w-full max-w-[230px] lg:max-w-[215px]">
+        <div className="stagger-item lg:col-span-5 flex flex-col sm:flex-row items-center gap-4">
+          <div className="w-full max-w-[195px] shrink-0">
             <MobileFrame
               src={SCREENSHOT_ASSETS.checkout}
               alt="Tangkapan layar checkout seluler Cash dan QRIS"
@@ -361,12 +361,22 @@ export function SlideShowcaseStorefront({ onInspect }) {
               onInspect={onInspect}
             />
           </div>
-          <div className="w-full rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] px-4 py-3 text-xs text-[#2F3437] space-y-1">
-            <p className="font-semibold text-[#111111]">Alur Tanpa Login Ribet</p>
-            <p className="text-[#787774] leading-relaxed">
-              Pembeli pilih produk, pakai kupon <span className="font-mono text-[#111111]">FORUM10</span>,
-              bayar QRIS atau nominal pas, lalu langsung menerima kode lacak &amp; struk digital.
-            </p>
+          <div className="w-full space-y-2.5">
+            <div className="rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] p-3.5 text-xs text-[#2F3437] space-y-1">
+              <p className="font-semibold text-[#111111]">Alur Tanpa Login Ribet</p>
+              <p className="text-[11px] text-[#787774] leading-relaxed">
+                Siswa dan guru langsung pilih produk, masukkan kupon{' '}
+                <span className="font-mono text-[#111111]">FORUM10</span>, lalu checkout tanpa bikin
+                akun.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#EAEAEA] bg-[#FDFBF7] p-3.5 text-xs text-[#2F3437] space-y-1">
+              <p className="font-semibold text-[#111111]">Anti Salah Kembalian</p>
+              <p className="text-[11px] text-[#787774] leading-relaxed">
+                Pilihan tunai mewajibkan nominal uang bayar sehingga petugas piket langsung melihat
+                uang kembalian pasti.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -377,45 +387,45 @@ export function SlideShowcaseStorefront({ onInspect }) {
 /* ─── SLIDE 6: Screenshot Showcase — Admin Panel & PDF LPJ ─── */
 export function SlideShowcaseAdmin({ onInspect }) {
   return (
-    <div className="flex flex-col justify-between gap-5 h-full">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div className="space-y-2">
+    <div className="flex flex-col justify-between gap-3.5 h-full">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5">
+        <div className="space-y-1.5">
           <div className="stagger-item">
             <PastelTag tone="ochre">Panel Pengelola &amp; Pelaporan</PastelTag>
           </div>
           <h2
             className="stagger-item font-editorial max-w-4xl text-[#111111]"
-            style={{ fontSize: 'clamp(1.85rem, 3.3vw, 2.9rem)' }}
+            style={{ fontSize: 'clamp(1.65rem, 2.9vw, 2.55rem)' }}
           >
             Pesanan masuk real-time &amp; laporan PDF siap lampir LPJ.
           </h2>
         </div>
-        <div className="stagger-item flex items-center gap-2 text-xs font-mono text-[#346538] bg-[#EDF3EC] px-3 py-1.5 rounded-full">
-          <FilePdf size={15} weight="bold" />
+        <div className="stagger-item flex items-center gap-2 text-xs font-mono text-[#346538] bg-[#EDF3EC] px-3 py-1 rounded-full shrink-0">
+          <FilePdf size={14} weight="bold" />
           <span>Export PDF LPJ + Excel + CSV</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch my-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
         <div className="stagger-item lg:col-span-6">
           <FauxOsWindow
             url="https://demo.murtix.cloud/admin"
             title="Dashboard & Pesanan Real-Time"
-            caption="Notifikasi instan + cetak struk 1 klik"
+            caption="Notifikasi instan + cetak struk"
             src={SCREENSHOT_ASSETS.adminDashboard}
             alt="Tangkapan layar panel admin Murtix Cloud"
-            aspectClass="aspect-[16/10]"
+            aspectClass="aspect-[16/9.2]"
             onInspect={onInspect}
           />
         </div>
         <div className="stagger-item lg:col-span-6">
           <FauxOsWindow
             url="https://demo.murtix.cloud/admin/reports"
-            title="Kinerja Penjualan Produk & Export LPJ"
-            caption="Ranking SKU, kontribusi omzet, PDF & Excel"
+            title="Kinerja Penjualan & Export LPJ"
+            caption="Ranking SKU, PDF & Excel"
             src={SCREENSHOT_ASSETS.adminReports}
             alt="Tangkapan layar laporan analitik Murtix Cloud"
-            aspectClass="aspect-[16/10]"
+            aspectClass="aspect-[16/9.2]"
             onInspect={onInspect}
           />
         </div>
@@ -426,27 +436,27 @@ export function SlideShowcaseAdmin({ onInspect }) {
           {
             icon: Lightning,
             title: 'Notifikasi Instan',
-            text: 'Pesanan dari HP siswa langsung tampil di layar piket tanpa perlu muat ulang.',
+            text: 'Pesanan dari HP siswa langsung tampil di layar piket tanpa muat ulang.',
           },
           {
             icon: Receipt,
             title: 'Kinerja Penjualan Produk',
-            text: 'Peringkat produk terlaris, kategori, mitra jurusan, volume terjual, dan kontribusi omzet.',
+            text: 'Peringkat produk terlaris, kategori, mitra jurusan, volume, dan kontribusi omzet.',
           },
           {
             icon: ShieldCheck,
             title: 'Kendali Piket Aman',
-            text: 'Audit Activity Log & Device Lock pada paket Enterprise menjaga akuntabilitas pergantian piket.',
+            text: 'Audit Activity Log & Device Lock menjaga akuntabilitas pergantian siswa piket.',
           },
         ].map((item) => (
           <div
             key={item.title}
-            className="rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] px-4 py-3 flex items-start gap-3"
+            className="rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] px-3.5 py-2.5 flex items-start gap-2.5"
           >
-            <item.icon size={18} weight="bold" className="mt-0.5 text-[#111111] shrink-0" />
+            <item.icon size={16} weight="bold" className="mt-0.5 text-[#111111] shrink-0" />
             <div>
               <p className="text-xs font-semibold text-[#111111]">{item.title}</p>
-              <p className="text-[11px] leading-relaxed text-[#787774] mt-0.5">{item.text}</p>
+              <p className="text-[11px] leading-snug text-[#787774] mt-0.5">{item.text}</p>
             </div>
           </div>
         ))}
@@ -458,15 +468,15 @@ export function SlideShowcaseAdmin({ onInspect }) {
 /* ─── SLIDE 7: Murtix Cloud Ecosystem & Database Isolation ─── */
 export function SlideShowcaseEcosystem({ onInspect }) {
   return (
-    <div className="flex flex-col justify-between gap-5 h-full">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div className="space-y-2">
+    <div className="flex flex-col justify-between gap-4 h-full">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5">
+        <div className="space-y-1.5">
           <div className="stagger-item">
             <PastelTag tone="sage">Ekosistem &amp; Keamanan Data</PastelTag>
           </div>
           <h2
             className="stagger-item font-editorial max-w-4xl text-[#111111]"
-            style={{ fontSize: 'clamp(1.85rem, 3.3vw, 2.9rem)' }}
+            style={{ fontSize: 'clamp(1.7rem, 3vw, 2.65rem)' }}
           >
             Satu platform <span className="font-mono text-[0.85em]">murtix.cloud</span>, database
             100% terisolasi per sekolah.
@@ -477,29 +487,31 @@ export function SlideShowcaseEcosystem({ onInspect }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch my-auto">
-        <div className="stagger-item lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
+        <div className="stagger-item lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <FauxOsWindow
-            url="https://murtix.cloud"
+            url="murtix.cloud"
             title="Portal Pendaftaran Mandiri"
             caption="Trial 14 hari aktif <5 detik"
             src={SCREENSHOT_ASSETS.murtixLanding}
             alt="Tangkapan layar portal murtix.cloud"
             aspectClass="aspect-[4/3]"
+            compactChrome
             onInspect={onInspect}
           />
           <FauxOsWindow
-            url="https://console.murtix.cloud"
+            url="console.murtix.cloud"
             title="Konsol Manajemen Tenant"
-            caption="Aktivasi paket & kode rombongan"
+            caption="Aktivasi paket & rombongan"
             src={SCREENSHOT_ASSETS.console}
             alt="Tangkapan layar konsol developer murtix.cloud"
             aspectClass="aspect-[4/3]"
+            compactChrome
             onInspect={onInspect}
           />
         </div>
 
-        <DoubleBezel className="stagger-item lg:col-span-5" highlighted innerClassName="p-5 flex flex-col justify-between gap-4">
+        <DoubleBezel className="stagger-item lg:col-span-5" highlighted innerClassName="p-5 flex flex-col justify-between gap-3.5">
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#346538] font-semibold">
               Arsitektur Isolasi Multi-Tenant
@@ -509,8 +521,8 @@ export function SlideShowcaseEcosystem({ onInspect }) {
             </h3>
           </div>
 
-          <div className="space-y-2.5 font-mono text-xs">
-            <div className="rounded-xl border border-[#EAEAEA] bg-[#F7F6F3] p-3 flex items-center justify-between">
+          <div className="space-y-2 font-mono text-xs">
+            <div className="rounded-xl border border-[#EAEAEA] bg-[#F7F6F3] p-2.5 flex items-center justify-between">
               <span className="flex items-center gap-2 text-[#111111] font-semibold">
                 <Globe size={15} weight="bold" />
                 Router Host Wildcard
@@ -550,7 +562,7 @@ export function SlideShowcaseEcosystem({ onInspect }) {
             </div>
           </div>
 
-          <div className="border-t border-[#EAEAEA] pt-3 flex items-center justify-between text-xs text-[#787774]">
+          <div className="border-t border-[#EAEAEA] pt-2.5 flex items-center justify-between text-xs text-[#787774]">
             <span className="flex items-center gap-1.5 text-[#2F3437] font-medium">
               <ClockCountdown size={15} weight="bold" />
               Provisi otomatis &lt;5 detik
