@@ -11,7 +11,7 @@ const PASTEL_STYLES = {
 export function PastelTag({ children, tone = 'neutral', className = '' }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${PASTEL_STYLES[tone] || PASTEL_STYLES.neutral} ${className}`}
+      className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${PASTEL_STYLES[tone] || PASTEL_STYLES.neutral} ${className}`}
     >
       {children}
     </span>

@@ -411,11 +411,7 @@ export const SCREENSHOT_ASSETS = {
 };
 
 export function formatRupiah(amount) {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
+  return `Rp ${new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 0,
-  })
-    .format(amount)
-    .replace('Rp', 'Rp ');
+  }).format(amount)}`;
 }
