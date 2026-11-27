@@ -426,7 +426,7 @@ export function SlideShowcaseEcosystem({ onInspect }) {
             = 1 ruang data terpisah.
           </h2>
         </div>
-        <div className="stagger-item font-mono text-xs text-[#787774]">
+        <div className="stagger-item font-mono text-xs text-[#787774] md:whitespace-nowrap md:shrink-0">
           Ruang Data Mandiri • Media Terpisah • Akses Aman
         </div>
       </div>

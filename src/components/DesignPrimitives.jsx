@@ -99,7 +99,9 @@ export function FauxOsWindow({
         <div className="border-t border-[#EAEAEA] bg-[#FFFFFF] px-3.5 py-2 flex items-center justify-between gap-2">
           <span className="text-xs font-medium text-[#2F3437] truncate">{title}</span>
           {!compactChrome && (
-            <span className="text-[11px] text-[#787774] truncate shrink-0">{caption}</span>
+            <span className="hidden sm:inline text-[11px] text-[#787774] truncate shrink-0">
+              {caption}
+            </span>
           )}
         </div>
       )}
@@ -211,15 +213,15 @@ export function ScreenshotLightbox({ item, onClose }) {
         className="relative max-h-[90vh] max-w-6xl w-full overflow-hidden rounded-2xl bg-[#FDFBF7] ring-1 ring-[#FFFFFF]/20 flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#EAEAEA] bg-[#FFFFFF] px-5 py-3">
-          <div>
-            <p className="text-sm font-semibold text-[#111111]">{item.title}</p>
-            {item.caption && <p className="text-xs text-[#787774]">{item.caption}</p>}
+        <div className="flex items-center justify-between gap-3 border-b border-[#EAEAEA] bg-[#FFFFFF] px-4 sm:px-5 py-3">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-[#111111] truncate">{item.title}</p>
+            {item.caption && <p className="text-xs text-[#787774] truncate">{item.caption}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#F7F6F3] text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#FFFFFF] cursor-pointer"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#F7F6F3] text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#FFFFFF] cursor-pointer"
             aria-label="Tutup tampilan perbesar"
           >
             <X size={16} weight="bold" />

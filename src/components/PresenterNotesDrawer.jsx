@@ -15,13 +15,13 @@ export default function PresenterNotesDrawer({
       aria-label="Catatan Pembicara"
       className="fixed inset-x-3 sm:left-auto sm:right-4 top-3 sm:top-4 bottom-20 z-40 sm:w-[calc(100%-2rem)] max-w-md rounded-2xl bg-[#FFFFFF]/96 backdrop-blur-xl ring-1 ring-[#111111]/12 shadow-[0_12px_40px_rgba(17,17,17,0.08)] flex flex-col overflow-hidden"
     >
-      <div className="flex items-center justify-between border-b border-[#EAEAEA] bg-[#F7F6F3] px-5 py-3.5">
-        <div className="flex items-center gap-2.5">
-          <PastelTag tone="ochre">
+      <div className="flex items-center justify-between gap-2 border-b border-[#EAEAEA] bg-[#F7F6F3] px-4 sm:px-5 py-3.5">
+        <div className="flex items-center gap-2 min-w-0">
+          <PastelTag tone="ochre" className="shrink-0">
             <Clock size={12} weight="bold" />
             <span>{slideMeta.timeCue}</span>
           </PastelTag>
-          <span className="font-mono text-xs font-medium text-[#787774]">
+          <span className="font-mono text-xs font-medium text-[#787774] truncate">
             {slideMeta.shortTitle}
           </span>
         </div>
@@ -29,7 +29,7 @@ export default function PresenterNotesDrawer({
           type="button"
           onClick={onClose}
           aria-label="Tutup catatan pembicara"
-          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] text-[#2F3437] hover:bg-[#111111] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] text-[#2F3437] hover:bg-[#111111] hover:text-[#FFFFFF] transition-colors cursor-pointer"
         >
           <X size={14} weight="bold" />
         </button>

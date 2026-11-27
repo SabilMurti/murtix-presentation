@@ -350,7 +350,7 @@ export function SlideComparisonTable() {
   };
 
   return (
-    <div className="flex flex-col justify-between gap-2 h-full">
+    <div className="flex flex-col justify-between gap-1.5 h-full">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div className="space-y-1">
           <div className="stagger-item">
@@ -358,7 +358,7 @@ export function SlideComparisonTable() {
           </div>
           <h2
             className="stagger-item font-editorial text-[#111111]"
-            style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2.15rem)' }}
+            style={{ fontSize: 'clamp(1.45rem, 2.3vw, 2.05rem)' }}
           >
             Matriks kuota &amp; fitur tanpa biaya tersembunyi.
           </h2>
@@ -378,18 +378,18 @@ export function SlideComparisonTable() {
           <table className="w-full text-left border-collapse min-w-[660px]">
             <thead>
               <tr className="border-b border-[#EAEAEA] bg-[#F7F6F3]">
-                <th className="py-1.5 px-4 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#787774] w-[35%]">
+                <th className="py-1 px-4 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#787774] w-[35%]">
                   Parameter / Fitur
                 </th>
-                <th className="py-1.5 px-3 text-center text-xs font-semibold text-[#111111] w-[21%]">
+                <th className="py-1 px-3 text-center text-xs font-semibold text-[#111111] w-[21%]">
                   Starter{' '}
                   <span className="font-normal text-[10px] text-[#346538]">(+ Uji Coba 14h)</span>
                 </th>
-                <th className="py-1.5 px-3 text-center text-xs font-semibold text-[#1F6C9F] bg-[#E1F3FE]/45 w-[21%]">
+                <th className="py-1 px-3 text-center text-xs font-semibold text-[#1F6C9F] bg-[#E1F3FE]/45 w-[21%]">
                   Standar{' '}
                   <span className="font-normal text-[10px] text-[#1F6C9F]/80">• Langsung</span>
                 </th>
-                <th className="py-1.5 px-3 text-center text-xs font-semibold text-[#111111] w-[23%]">
+                <th className="py-1 px-3 text-center text-xs font-semibold text-[#111111] w-[23%]">
                   Enterprise{' '}
                   <span className="font-normal text-[10px] text-[#787774]">• Full Suite</span>
                 </th>
@@ -401,16 +401,16 @@ export function SlideComparisonTable() {
                   key={row.feature}
                   className={row.highlight ? 'bg-[#EDF3EC]/45 font-medium' : 'bg-[#FFFFFF]'}
                 >
-                  <td className="py-[4.5px] px-4 text-[11px] font-medium text-[#2F3437] leading-tight">
+                  <td className="py-[3.5px] px-4 text-[11px] font-medium text-[#2F3437] leading-tight">
                     {row.feature}
                   </td>
-                  <td className="py-[4.5px] px-3 text-center text-[#2F3437]">
+                  <td className="py-[3.5px] px-3 text-center text-[#2F3437]">
                     {renderCell(row.starter, row.mono)}
                   </td>
-                  <td className="py-[4.5px] px-3 text-center text-[#111111] bg-[#E1F3FE]/20">
+                  <td className="py-[3.5px] px-3 text-center text-[#111111] bg-[#E1F3FE]/20">
                     {renderCell(row.standard, row.mono)}
                   </td>
-                  <td className="py-[4.5px] px-3 text-center text-[#111111]">
+                  <td className="py-[3.5px] px-3 text-center text-[#111111]">
                     {renderCell(row.enterprise, row.mono)}
                   </td>
                 </tr>
@@ -486,7 +486,7 @@ export function SlideLiveDemo() {
                   Pesanan Bapak/Ibu akan langsung muncul seketika di proyektor.
                 </p>
               </div>
-              <div className="rounded-xl border border-[#956400]/20 bg-[#FBF3DB] px-3.5 py-2 text-right">
+              <div className="rounded-xl border border-[#956400]/20 bg-[#FBF3DB] px-3.5 py-2 text-left sm:text-right shrink-0">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#956400]">
                   Kode Kupon Demo
                 </p>
@@ -544,34 +544,34 @@ export function SlideLiveDemo() {
 /* ─── SLIDE 11: Register Free Trial 14 Days (Starter) via murtix.cloud/bc ─── */
 export function SlideRegisterTrial() {
   return (
-    <div className="flex flex-col justify-between gap-6 h-full">
-      <div className="space-y-2.5">
+    <div className="flex flex-col justify-between gap-4 h-full">
+      <div className="space-y-2">
         <div className="stagger-item">
           <PastelTag tone="sage">Praktik Daftar Langsung</PastelTag>
         </div>
         <h2
           className="stagger-item font-editorial max-w-5xl text-[#111111]"
-          style={{ fontSize: 'clamp(1.95rem, 3.8vw, 3.35rem)' }}
+          style={{ fontSize: 'clamp(1.85rem, 3.5vw, 3.15rem)' }}
         >
           Aktifkan website sekolah Anda dalam{' '}
           <span className="italic">kurang dari lima detik.</span>
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
         <div className="stagger-item lg:col-span-7 space-y-4">
-          <DoubleBezel innerClassName="p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAEAEA] pb-4">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#346538]">
-                  Uji Coba Gratis 14 Hari (Paket Starter) • Tanpa Kartu Kredit
+          <DoubleBezel innerClassName="p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EAEAEA] pb-3.5">
+              <div className="space-y-1 min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.07em] text-[#346538]">
+                  Uji Coba Gratis 14 Hari (Starter) • Tanpa Kartu Kredit
                 </p>
                 <p className="text-sm text-[#2F3437]">
                   Langsung punya alamat{' '}
                   <span className="font-mono text-[#111111]">&lt;namasekolah&gt;.murtix.cloud</span>
                 </p>
               </div>
-              <div className="rounded-xl border border-[#346538]/20 bg-[#EDF3EC] px-4 py-2 text-right">
+              <div className="rounded-xl border border-[#346538]/20 bg-[#EDF3EC] px-3.5 py-2 text-left sm:text-right shrink-0">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#346538]">
                   Kode Rombongan Forum
                 </p>
@@ -601,7 +601,7 @@ export function SlideRegisterTrial() {
               ].map((step) => (
                 <div
                   key={step.title}
-                  className="rounded-xl border border-[#EAEAEA] bg-[#FDFBF7] p-4 space-y-2"
+                  className="rounded-xl border border-[#EAEAEA] bg-[#FDFBF7] p-3.5 space-y-1.5"
                 >
                   <step.icon size={18} weight="bold" className="text-[#111111]" />
                   <p className="text-xs font-semibold text-[#111111]">{step.title}</p>
@@ -624,23 +624,23 @@ export function SlideRegisterTrial() {
         <div className="stagger-item lg:col-span-5 flex justify-center">
           <DoubleBezel
             highlighted
-            innerClassName="p-6 flex flex-col items-center gap-4 w-full max-w-sm"
+            innerClassName="p-5 flex flex-col items-center gap-3.5 w-full max-w-sm"
           >
             <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#346538]">
               <QrCode size={16} weight="bold" />
               <span>SCAN DAFTAR UJI COBA 14 HARI</span>
             </div>
-            <div className="rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-4">
+            <div className="rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-3.5">
               <QRCodeSVG
                 value={CONTACT.registerUrl}
-                size={216}
+                size={204}
                 bgColor="#FFFFFF"
                 fgColor="#111111"
                 level="M"
                 title="QR Code Pendaftaran Murtix Cloud Business Center"
               />
             </div>
-            <div className="text-center space-y-1">
+            <div className="text-center space-y-0.5">
               <a
                 href={CONTACT.registerUrl}
                 target="_blank"

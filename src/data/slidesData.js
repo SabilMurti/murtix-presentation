@@ -242,7 +242,7 @@ export const SLIDES_META = [
     slug: 'showcase-storefront',
     shortTitle: 'Etalase & Checkout',
     timeCue: '15:00 – 15:45',
-    durationMin: 1,
+    durationMin: 0.75,
     speakerNotes: [
       'Tunjukkan tampilan sisi pembeli di desktop maupun HP: katalog per jurusan/kategori, pilihan varian, checkout Tunai dengan nominal uang wajib (anti salah kembalian), dan pembayaran QRIS.',
       'Klik gambar untuk memperbesar di proyektor bila perlu.',
@@ -254,7 +254,7 @@ export const SLIDES_META = [
     slug: 'showcase-admin',
     shortTitle: 'Panel Admin & LPJ',
     timeCue: '15:45 – 16:30',
-    durationMin: 1,
+    durationMin: 0.75,
     speakerNotes: [
       'Tunjukkan panel pengelola: pesanan masuk seketika, status pesanan, cetak struk/invoice, serta tab Kinerja Penjualan Produk dan Unduh Laporan PDF LPJ + Excel.',
       'Sorot bahwa tidak ada metrik stok gudang yang membingungkan — murni kinerja omzet dan kontribusi produk.',
@@ -266,7 +266,7 @@ export const SLIDES_META = [
     slug: 'showcase-ecosystem',
     shortTitle: 'Ekosistem & Keamanan',
     timeCue: '16:30 – 17:00',
-    durationMin: 1,
+    durationMin: 0.5,
     stageNextSlideId: 10,
     stageNextLabel: 'Lompat ke Live Demo QR (17:00)',
     speakerNotes: [

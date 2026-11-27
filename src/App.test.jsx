@@ -1,6 +1,10 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App.jsx';
+import { COMPARISON_ROWS, PRICING_TIERS, SLIDES_META } from './data/slidesData.js';
+
+const BANNED_JARGON_RE =
+  /SQLite|Multi-Tenant|\bSaaS\b|Router Host|Cross-Tenant|Provisi|Reverb|WebSocket|\bAPI\b|Cloudflare|Landlord|1 Database/i;
 
 describe('Murtix Cloud Presentation Deck (12 Slides)', () => {
   beforeEach(() => {
@@ -173,5 +177,32 @@ describe('Murtix Cloud Presentation Deck (12 Slides)', () => {
     render(<App />);
     expect(screen.getByTitle('QR Code WhatsApp Murtix Group')).toBeInTheDocument();
     expect(screen.getByText('0882-0034-27575')).toBeInTheDocument();
+  });
+
+  it('has zero technical jargon across all 12 rendered slides and all metadata/pricing structures, and sums to 45 minutes', () => {
+    const totalMinutes = SLIDES_META.reduce((sum, s) => sum + s.durationMin, 0);
+    expect(totalMinutes).toBe(45);
+
+    const metadataText = JSON.stringify({ SLIDES_META, PRICING_TIERS, COMPARISON_ROWS });
+    expect(metadataText).not.toMatch(BANNED_JARGON_RE);
+
+    for (let slide = 1; slide <= 12; slide += 1) {
+      window.location.hash = `#slide-${slide}`;
+      const { unmount } = render(<App />);
+      const renderedText = document.body.textContent || '';
+      expect(renderedText, `Slide ${slide} contained technical jargon`).not.toMatch(BANNED_JARGON_RE);
+      unmount();
+    }
+  });
+
+  it('opens and closes ScreenshotLightbox on Slide 4 when clicking a real screenshot and pressing Escape', () => {
+    window.location.hash = '#slide-4';
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Perbesar Etalase Produk/i }));
+    expect(screen.getByRole('dialog', { name: /Etalase Produk/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: /Etalase Produk/i })).not.toBeInTheDocument();
   });
 });
