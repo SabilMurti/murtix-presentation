@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FDFBF7;
+  --color-bone: #F7F6F3;
+  --color-surface: #FFFFFF;
+  --color-ink: #111111;
+  --color-charcoal: #2F3437;
+  --color-muted: #787774;
+  --color-hairline: #EAEAEA;
+
+  --color-sage-bg: #EDF3EC;
+  --color-sage-ink: #346538;
+  --color-sky-bg: #E1F3FE;
+  --color-sky-ink: #1F6C9F;
+  --color-ochre-bg: #FBF3DB;
+  --color-ochre-ink: #956400;
+  --color-rose-bg: #FDEBEC;
+  --color-rose-ink: #9F2F2D;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FDFBF7;
+    color: #111111;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .tabular-nums-strict {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Fixed warm paper grain overlay (GPU-safe, pointer-events: none) */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle fixed ambient radial warmth */
+.ambient-warmth {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(62% 52% at 14% 12%, rgba(235, 224, 204, 0.28) 0%, rgba(253, 251, 247, 0) 70%),
+    radial-gradient(48% 44% at 88% 82%, rgba(225, 243, 254, 0.22) 0%, rgba(253, 251, 247, 0) 72%);
+}
+
+/* Custom physics transitions */
+.ease-editorial {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ease-haptic {
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Subtle scrollbar for responsive views & notes drawer */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 17, 0.28);
+}
