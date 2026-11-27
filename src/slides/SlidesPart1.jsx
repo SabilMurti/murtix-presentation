@@ -1,12 +1,11 @@
 import {
   CheckCircle,
   ClockCountdown,
-  Database,
   DeviceMobile,
   FilePdf,
   Globe,
-  HandCoins,
   Lightning,
+  LockKey,
   Prohibit,
   Receipt,
   ShieldCheck,
@@ -16,8 +15,7 @@ import {
 } from '@phosphor-icons/react';
 import {
   CONTACT,
-  ORIGIN_MILESTONES,
-  REALITY_PROBLEMS,
+  ORIGIN_ANCHORS,
   SCREENSHOT_ASSETS,
 } from '../data/slidesData.js';
 import {
@@ -39,7 +37,7 @@ export function SlideCover({ onGoToSlide }) {
           </div>
           <div>
             <p className="text-xs font-semibold tracking-tight text-[#111111]">{CONTACT.brand}</p>
-            <p className="font-mono text-[11px] text-[#787774]">murtix.cloud</p>
+            <p className="font-mono text-[11px] text-[#787774]">murtix.cloud/bc</p>
           </div>
         </div>
         <PastelTag tone="sage">Forum Guru Pemasaran se-Jawa Tengah</PastelTag>
@@ -49,22 +47,23 @@ export function SlideCover({ onGoToSlide }) {
         <div className="lg:col-span-8 space-y-6">
           <h1
             className="stagger-item font-editorial max-w-5xl text-[#111111] font-normal"
-            style={{ fontSize: 'clamp(2.6rem, 5.2vw, 4.75rem)' }}
+            style={{ fontSize: 'clamp(2.1rem, 5.2vw, 4.75rem)' }}
           >
             Infrastruktur e-commerce untuk{' '}
             <span className="italic text-[#2F3437]">Business Center SMK.</span>
           </h1>
           <p className="stagger-item max-w-2xl text-base md:text-lg leading-relaxed text-[#787774]">
-            Lahir dari kebutuhan operasional nyata di ruang praktik sekolah — kini hadir sebagai
-            platform multi-tenant <span className="font-mono text-[#111111]">murtix.cloud</span>{' '}
-            agar setiap SMK di Jawa Tengah bisa punya etalase digital sendiri dalam lima detik.
+            Lahir dari kebutuhan operasional nyata di ruang praktik sekolah — kini hadir melalui
+            halaman khusus Business Center di{' '}
+            <span className="font-mono text-[#111111]">murtix.cloud/bc</span> agar setiap SMK di
+            Jawa Tengah bisa memiliki etalase digital sendiri dalam lima detik.
           </p>
 
           <div className="stagger-item flex flex-wrap items-center gap-3 pt-2">
-            <EditorialButton onClick={() => onGoToSlide(10)} variant="dark">
+            <EditorialButton onClick={() => onGoToSlide(9)} variant="dark">
               Buka Live Demo Panggung
             </EditorialButton>
-            <EditorialButton onClick={() => onGoToSlide(8)} variant="light">
+            <EditorialButton onClick={() => onGoToSlide(7)} variant="light">
               Lihat Struktur Paket
             </EditorialButton>
           </div>
@@ -87,11 +86,11 @@ export function SlideCover({ onGoToSlide }) {
               </div>
               <div className="flex items-start gap-2.5">
                 <DeviceMobile size={17} weight="bold" className="mt-0.5 text-[#1F6C9F] shrink-0" />
-                <span>Uji coba checkout langsung dari HP ke panel admin real-time</span>
+                <span>Uji coba checkout langsung dari HP ke panel pengelola</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <UsersThree size={17} weight="bold" className="mt-0.5 text-[#956400] shrink-0" />
-                <span>Aktivasi Trial 14 Hari &amp; skema kolektif independen</span>
+                <span>Uji Coba Starter 14 Hari &amp; skema kolektif mandiri</span>
               </div>
             </div>
             <div className="border-t border-[#EAEAEA] pt-3 flex items-center justify-between text-xs text-[#787774]">
@@ -105,120 +104,65 @@ export function SlideCover({ onGoToSlide }) {
   );
 }
 
-/* ─── SLIDE 2: Origin Story & Collaboration with Pak Umar ─── */
+/* ─── SLIDE 2: Origin Story & Collaboration with Pak Umar (Minimalist Editorial Canvas) ─── */
 export function SlideOriginStory() {
   return (
-    <div className="flex flex-col justify-between gap-4 lg:gap-5 h-full">
-      <div className="space-y-2">
+    <div className="flex flex-col justify-between gap-6 h-full py-1">
+      <div className="space-y-3">
         <div className="stagger-item">
-          <PastelTag tone="sky">Latar Belakang &amp; Evolusi Produk</PastelTag>
+          <PastelTag tone="sky">Awal Mula Cerita</PastelTag>
         </div>
         <h2
-          className="stagger-item font-editorial max-w-5xl text-[#111111]"
-          style={{ fontSize: 'clamp(1.85rem, 3.4vw, 3.1rem)' }}
+          className="stagger-item font-editorial max-w-5xl text-[#111111] font-normal leading-[1.12]"
+          style={{ fontSize: 'clamp(2.15rem, 4.1vw, 3.65rem)' }}
         >
           Dari diskusi jujur bersama Pak Umar hingga lahirnya{' '}
-          <span className="italic">Murtix Cloud.</span>
+          <span className="italic text-[#2F3437]">Murtix Cloud.</span>
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-auto">
-        {ORIGIN_MILESTONES.map((item, idx) => (
-          <DoubleBezel key={item.phase} className="stagger-item" innerClassName="p-4 lg:p-4.5 flex flex-col justify-between gap-3">
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between">
-                <PastelTag tone={item.tone}>{item.phase}</PastelTag>
-                <span className="font-mono text-xs text-[#787774] tabular-nums-strict">
-                  0{idx + 1}
-                </span>
-              </div>
-              <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] leading-snug">
-                {item.title}
-              </h3>
-              <p className="text-[13px] leading-relaxed text-[#787774]">{item.body}</p>
-            </div>
-            <div className="h-[2px] w-10 bg-[#EAEAEA]" />
-          </DoubleBezel>
+      <div className="stagger-item my-auto max-w-5xl">
+        <DoubleBezel
+          highlighted
+          innerClassName="px-5 py-6 sm:px-7 sm:py-8 md:px-10 md:py-10 bg-[#FFFFFF] flex flex-col gap-5 sm:gap-6"
+        >
+          <span
+            aria-hidden="true"
+            className="font-editorial text-5xl leading-none text-[#111111]/20 select-none -mb-3"
+          >
+            &ldquo;
+          </span>
+          <blockquote
+            className="font-editorial italic text-[#111111] leading-[1.38]"
+            style={{ fontSize: 'clamp(1.35rem, 2.35vw, 2.05rem)' }}
+          >
+            Bagaimana agar setiap SMK bisa memiliki toko digital Business Center sendiri yang aman,
+            mandiri, dan terjangkau mulai Rp 500–600 ribu per tahun — tanpa harus saling tunggu dan
+            tanpa drama perpanjangan?
+          </blockquote>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EAEAEA] pt-4 text-xs text-[#787774]">
+            <span className="font-medium text-[#2F3437]">
+              Titik awal perbincangan bersama Pak Umar
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em]">
+              Forum Guru Pemasaran Jawa Tengah
+            </span>
+          </div>
+        </DoubleBezel>
+      </div>
+
+      <div className="stagger-item flex flex-wrap items-center gap-3 pt-1">
+        {ORIGIN_ANCHORS.map((anchor) => (
+          <PastelTag key={anchor.label} tone={anchor.tone} className="px-4 py-1.5 text-xs">
+            {anchor.label}
+          </PastelTag>
         ))}
       </div>
-
-      <DoubleBezel className="stagger-item" innerClassName="px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3.5 bg-[#F7F6F3]">
-        <blockquote className="font-editorial italic text-base md:text-lg text-[#111111] max-w-3xl">
-          &ldquo;Bagaimana caranya biaya tetap serendah patungan Rp 500–600 ribu per tahun, tetapi
-          setiap sekolah langsung berdiri sendiri tanpa saling tunggu dan tanpa drama perpanjangan
-          tahun kedua?&rdquo;
-        </blockquote>
-        <div className="shrink-0 flex items-center gap-3 border-t md:border-t-0 md:border-l border-[#EAEAEA] pt-2.5 md:pt-0 md:pl-5">
-          <div>
-            <p className="font-mono text-xs font-semibold text-[#346538]">JAWABAN ARSITEKTUR</p>
-            <p className="text-xs text-[#2F3437] mt-0.5">
-              Multi-Tenant SaaS • 1 Sekolah = 1 Database
-            </p>
-          </div>
-        </div>
-      </DoubleBezel>
     </div>
   );
 }
 
-/* ─── SLIDE 3: Gapless Asymmetrical Bento Grid (4 Realities) ─── */
-export function SlideRealityBento() {
-  const icons = [DeviceMobile, Receipt, UsersThree, HandCoins];
-
-  return (
-    <div className="flex flex-col justify-between gap-4 h-full">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div className="space-y-1.5">
-          <div className="stagger-item">
-            <PastelTag tone="rose">Kondisi Lapangan</PastelTag>
-          </div>
-          <h2
-            className="stagger-item font-editorial max-w-4xl text-[#111111]"
-            style={{ fontSize: 'clamp(1.75rem, 3.1vw, 2.85rem)' }}
-          >
-            Empat hambatan harian yang dialami pengelola Business Center SMK.
-          </h2>
-        </div>
-        <p className="stagger-item text-xs md:text-sm text-[#787774] max-w-xs">
-          Bukan asumsi dari luar — seluruh fitur kami diturunkan langsung dari kendala transaksi
-          harian di ruang praktik.
-        </p>
-      </div>
-
-      {/* Mathematically verified gapless 12-col dense bento: Row 1 (7+5=12), Row 2 (5+7=12) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 grid-flow-dense gap-3.5 my-auto">
-        {REALITY_PROBLEMS.map((prob, idx) => {
-          const Icon = icons[idx];
-          return (
-            <DoubleBezel
-              key={prob.id}
-              className={`stagger-item ${prob.span}`}
-              innerClassName="p-4 lg:p-5 flex flex-col justify-between gap-3"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <PastelTag tone={prob.tone}>{prob.tag}</PastelTag>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#EAEAEA] bg-[#FDFBF7] text-[#111111]">
-                    <Icon size={16} weight="bold" />
-                  </div>
-                </div>
-                <h3 className="text-base font-semibold tracking-tight text-[#111111]">
-                  {prob.title}
-                </h3>
-                <p className="text-[13px] leading-relaxed text-[#787774]">{prob.description}</p>
-              </div>
-              <div className="border-t border-[#EAEAEA] pt-2.5 font-mono text-[11px] font-medium text-[#2F3437]">
-                {prob.metric}
-              </div>
-            </DoubleBezel>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-/* ─── SLIDE 4: Product Philosophy (Focused & Lightweight) ─── */
+/* ─── SLIDE 3: Product Philosophy (Focused & Lightweight) ─── */
 export function SlidePhilosophy() {
   const builtFor = [
     {
@@ -230,7 +174,7 @@ export function SlidePhilosophy() {
       desc: 'Cukup ubah status Tersedia / Habis tanpa input stok opname gudang yang memperlambat petugas piket.',
     },
     {
-      title: 'Checkout Cash Akurat & QRIS Resmi',
+      title: 'Checkout Tunai Akurat & QRIS Resmi',
       desc: 'Pembayaran tunai mewajibkan input nominal uang pembeli sehingga petugas piket langsung melihat kembalian pasti.',
     },
     {
@@ -241,7 +185,7 @@ export function SlidePhilosophy() {
 
   const intentionallyExcluded = [
     {
-      title: 'Bukan Pengganti Kasir Fisik (POS)',
+      title: 'Bukan Pengganti Kasir Fisik (iPos)',
       desc: 'Mayoritas SMK sudah memakai aplikasi kasir fisik tersendiri seperti iPos. Murtix Cloud melengkapinya sebagai kanal pemesanan online, bukan menumpuk pekerjaan.',
     },
     {
@@ -250,7 +194,7 @@ export function SlidePhilosophy() {
     },
     {
       title: 'Tanpa Modul Akuntansi & Laba Rugi Rumit',
-      desc: 'Fokus tajam pada pencatatan penjualan, peringkat kinerja produk, metode bayar, dan ekspor laporan siap lampir LPJ.',
+      desc: 'Fokus tajam pada pencatatan penjualan, peringkat kinerja produk, metode bayar, dan unduh laporan siap lampir LPJ.',
     },
   ];
 
@@ -316,7 +260,7 @@ export function SlidePhilosophy() {
   );
 }
 
-/* ─── SLIDE 5: Screenshot Showcase — Storefront & Checkout ─── */
+/* ─── SLIDE 4: Screenshot Showcase — Storefront & Checkout ─── */
 export function SlideShowcaseStorefront({ onInspect }) {
   return (
     <div className="flex flex-col justify-between gap-3.5 h-full">
@@ -333,8 +277,8 @@ export function SlideShowcaseStorefront({ onInspect }) {
           </h2>
         </div>
         <div className="stagger-item flex flex-wrap gap-1.5">
-          <PastelTag tone="neutral">Varian Dinamis</PastelTag>
-          <PastelTag tone="sage">Cash Nominal Wajib</PastelTag>
+          <PastelTag tone="neutral">Varian Produk</PastelTag>
+          <PastelTag tone="sage">Tunai Nominal Wajib</PastelTag>
           <PastelTag tone="ochre">QRIS Resmi</PastelTag>
         </div>
       </div>
@@ -346,18 +290,18 @@ export function SlideShowcaseStorefront({ onInspect }) {
             title="Etalase Produk & Kategori Mitra Jurusan"
             caption="Klik untuk memperbesar"
             src={SCREENSHOT_ASSETS.storefront}
-            alt="Tangkapan layar etalase Murtix Cloud"
-            aspectClass="aspect-[16/9.5]"
+            alt="Tangkapan layar etalase katalog asli Murtix Cloud"
+            aspectClass="aspect-[5/3]"
             onInspect={onInspect}
           />
         </div>
 
         <div className="stagger-item lg:col-span-5 flex flex-col sm:flex-row items-center gap-4">
-          <div className="w-full max-w-[195px] shrink-0">
+          <div className="w-full max-w-[210px] sm:max-w-[192px] shrink-0">
             <MobileFrame
               src={SCREENSHOT_ASSETS.checkout}
-              alt="Tangkapan layar checkout seluler Cash dan QRIS"
-              label="Checkout HP • Cash & QRIS"
+              alt="Tangkapan layar checkout seluler asli Tunai dan QRIS"
+              label="Checkout HP • Tunai & QRIS"
               onInspect={onInspect}
             />
           </div>
@@ -384,7 +328,7 @@ export function SlideShowcaseStorefront({ onInspect }) {
   );
 }
 
-/* ─── SLIDE 6: Screenshot Showcase — Admin Panel & PDF LPJ ─── */
+/* ─── SLIDE 5: Screenshot Showcase — Admin Panel & PDF LPJ ─── */
 export function SlideShowcaseAdmin({ onInspect }) {
   return (
     <div className="flex flex-col justify-between gap-3.5 h-full">
@@ -397,12 +341,12 @@ export function SlideShowcaseAdmin({ onInspect }) {
             className="stagger-item font-editorial max-w-4xl text-[#111111]"
             style={{ fontSize: 'clamp(1.65rem, 2.9vw, 2.55rem)' }}
           >
-            Pesanan masuk real-time &amp; laporan PDF siap lampir LPJ.
+            Pesanan masuk seketika &amp; laporan PDF siap lampir LPJ.
           </h2>
         </div>
         <div className="stagger-item flex items-center gap-2 text-xs font-mono text-[#346538] bg-[#EDF3EC] px-3 py-1 rounded-full shrink-0">
           <FilePdf size={14} weight="bold" />
-          <span>Export PDF LPJ + Excel + CSV</span>
+          <span>Unduh PDF LPJ + Excel + CSV</span>
         </div>
       </div>
 
@@ -410,22 +354,22 @@ export function SlideShowcaseAdmin({ onInspect }) {
         <div className="stagger-item lg:col-span-6">
           <FauxOsWindow
             url="https://demo.murtix.cloud/admin"
-            title="Dashboard & Pesanan Real-Time"
+            title="Dashboard & Pesanan Langsung"
             caption="Notifikasi instan + cetak struk"
             src={SCREENSHOT_ASSETS.adminDashboard}
-            alt="Tangkapan layar panel admin Murtix Cloud"
-            aspectClass="aspect-[16/9.2]"
+            alt="Tangkapan layar panel pengelola asli Murtix Cloud"
+            aspectClass="aspect-[5/3]"
             onInspect={onInspect}
           />
         </div>
         <div className="stagger-item lg:col-span-6">
           <FauxOsWindow
             url="https://demo.murtix.cloud/admin/reports"
-            title="Kinerja Penjualan & Export LPJ"
-            caption="Ranking SKU, PDF & Excel"
+            title="Kinerja Penjualan & Unduh LPJ"
+            caption="Peringkat produk, PDF & Excel"
             src={SCREENSHOT_ASSETS.adminReports}
-            alt="Tangkapan layar laporan analitik Murtix Cloud"
-            aspectClass="aspect-[16/9.2]"
+            alt="Tangkapan layar laporan analitik asli Murtix Cloud"
+            aspectClass="aspect-[5/3]"
             onInspect={onInspect}
           />
         </div>
@@ -446,7 +390,7 @@ export function SlideShowcaseAdmin({ onInspect }) {
           {
             icon: ShieldCheck,
             title: 'Kendali Piket Aman',
-            text: 'Audit Activity Log & Device Lock menjaga akuntabilitas pergantian siswa piket.',
+            text: 'Catatan Aktivitas & Kunci Perangkat menjaga akuntabilitas pergantian siswa piket.',
           },
         ].map((item) => (
           <div
@@ -465,7 +409,7 @@ export function SlideShowcaseAdmin({ onInspect }) {
   );
 }
 
-/* ─── SLIDE 7: Murtix Cloud Ecosystem & Database Isolation ─── */
+/* ─── SLIDE 6: Murtix Cloud Ecosystem & School Data Isolation ─── */
 export function SlideShowcaseEcosystem({ onInspect }) {
   return (
     <div className="flex flex-col justify-between gap-4 h-full">
@@ -478,96 +422,106 @@ export function SlideShowcaseEcosystem({ onInspect }) {
             className="stagger-item font-editorial max-w-4xl text-[#111111]"
             style={{ fontSize: 'clamp(1.7rem, 3vw, 2.65rem)' }}
           >
-            Satu platform <span className="font-mono text-[0.85em]">murtix.cloud</span>, database
-            100% terisolasi per sekolah.
+            Satu layanan <span className="font-mono text-[0.85em]">murtix.cloud/bc</span>, 1 sekolah
+            = 1 ruang data terpisah.
           </h2>
         </div>
         <div className="stagger-item font-mono text-xs text-[#787774]">
-          SQLite WAL Terpisah • Media Terpisah • Token Terisolasi
+          Ruang Data Mandiri • Media Terpisah • Akses Aman
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
         <div className="stagger-item lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <FauxOsWindow
-            url="murtix.cloud"
-            title="Portal Pendaftaran Mandiri"
-            caption="Trial 14 hari aktif <5 detik"
+            url="murtix.cloud/bc"
+            title="Halaman Layanan Business Center"
+            caption="Uji coba 14 hari aktif <5 detik"
             src={SCREENSHOT_ASSETS.murtixLanding}
-            alt="Tangkapan layar portal murtix.cloud"
+            alt="Tangkapan layar halaman layanan Business Center di murtix.cloud/bc"
             aspectClass="aspect-[4/3]"
             compactChrome
             onInspect={onInspect}
           />
           <FauxOsWindow
             url="console.murtix.cloud"
-            title="Konsol Manajemen Tenant"
+            title="Panel Pengelolaan Sekolah"
             caption="Aktivasi paket & rombongan"
             src={SCREENSHOT_ASSETS.console}
-            alt="Tangkapan layar konsol developer murtix.cloud"
+            alt="Tangkapan layar panel pengelolaan sekolah Murtix Cloud"
             aspectClass="aspect-[4/3]"
             compactChrome
             onInspect={onInspect}
           />
         </div>
 
-        <DoubleBezel className="stagger-item lg:col-span-5" highlighted innerClassName="p-5 flex flex-col justify-between gap-3.5">
+        <DoubleBezel
+          className="stagger-item lg:col-span-5"
+          highlighted
+          innerClassName="p-5 flex flex-col justify-between gap-3.5"
+        >
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#346538] font-semibold">
-              Arsitektur Isolasi Multi-Tenant
+              Keamanan &amp; Ruang Data Mandiri
             </p>
             <h3 className="text-base font-semibold text-[#111111]">
               Kenapa Data Sekolah A Mustahil Bocor ke Sekolah B
             </h3>
           </div>
 
-          <div className="space-y-2 font-mono text-xs">
-            <div className="rounded-xl border border-[#EAEAEA] bg-[#F7F6F3] p-2.5 flex items-center justify-between">
+          <div className="space-y-2 text-xs">
+            <div className="rounded-xl border border-[#EAEAEA] bg-[#F7F6F3] p-2.5 flex flex-wrap items-center justify-between gap-1.5">
               <span className="flex items-center gap-2 text-[#111111] font-semibold">
                 <Globe size={15} weight="bold" />
-                Router Host Wildcard
+                Alamat Web Sekolah
               </span>
-              <span className="text-[#787774]">*.murtix.cloud</span>
+              <span className="font-mono text-[11px] text-[#787774]">namasekolah.murtix.cloud</span>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 pl-4 border-l-2 border-[#EAEAEA]">
+            <div className="grid grid-cols-1 gap-2 pl-3 sm:pl-4 border-l-2 border-[#EAEAEA]">
               {[
                 {
                   host: 'smkn1kendal.murtix.cloud',
-                  db: 'tenants/smkn1kendal.sqlite',
+                  vault: 'Ruang Data Terpisah • SMKN 1',
                   tone: 'text-[#346538] bg-[#EDF3EC]',
                 },
                 {
                   host: 'smkn2solo.murtix.cloud',
-                  db: 'tenants/smkn2solo.sqlite',
+                  vault: 'Ruang Data Terpisah • SMKN 2',
                   tone: 'text-[#1F6C9F] bg-[#E1F3FE]',
                 },
                 {
                   host: 'bc.smk-x.sch.id',
-                  db: 'tenants/smk-x.sqlite',
+                  vault: 'Ruang Data Terpisah • SMK X',
                   tone: 'text-[#956400] bg-[#FBF3DB]',
                 },
-              ].map((tenant) => (
+              ].map((school) => (
                 <div
-                  key={tenant.host}
-                  className="rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] px-3 py-2 flex items-center justify-between gap-2"
+                  key={school.host}
+                  className="rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2"
                 >
-                  <span className="truncate text-[11px] text-[#111111]">{tenant.host}</span>
-                  <span className={`rounded px-2 py-0.5 text-[10px] font-semibold shrink-0 flex items-center gap-1 ${tenant.tone}`}>
-                    <Database size={11} weight="bold" />
-                    {tenant.db}
+                  <span className="truncate font-mono text-[11px] text-[#111111]">
+                    {school.host}
+                  </span>
+                  <span
+                    className={`rounded px-2 py-0.5 text-[10px] font-semibold shrink-0 inline-flex items-center gap-1 self-start sm:self-auto ${school.tone}`}
+                  >
+                    <LockKey size={11} weight="bold" />
+                    {school.vault}
                   </span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="border-t border-[#EAEAEA] pt-2.5 flex items-center justify-between text-xs text-[#787774]">
+          <div className="border-t border-[#EAEAEA] pt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#787774]">
             <span className="flex items-center gap-1.5 text-[#2F3437] font-medium">
               <ClockCountdown size={15} weight="bold" />
-              Provisi otomatis &lt;5 detik
+              Aktif otomatis &lt;5 detik
             </span>
-            <span className="font-mono text-[11px]">Zero Cross-Tenant Leak</span>
+            <span className="font-mono text-[11px] text-[#346538] font-semibold">
+              Data Tidak Pernah Tercampur
+            </span>
           </div>
         </DoubleBezel>
       </div>

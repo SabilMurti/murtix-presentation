@@ -9,7 +9,6 @@ import {
   SlideCover,
   SlideOriginStory,
   SlidePhilosophy,
-  SlideRealityBento,
   SlideShowcaseAdmin,
   SlideShowcaseEcosystem,
   SlideShowcaseStorefront,
@@ -253,26 +252,24 @@ export default function App() {
       case 1:
         return <SlideOriginStory />;
       case 2:
-        return <SlideRealityBento />;
-      case 3:
         return <SlidePhilosophy />;
-      case 4:
+      case 3:
         return <SlideShowcaseStorefront onInspect={setLightboxItem} />;
-      case 5:
+      case 4:
         return <SlideShowcaseAdmin onInspect={setLightboxItem} />;
-      case 6:
+      case 5:
         return <SlideShowcaseEcosystem onInspect={setLightboxItem} />;
-      case 7:
+      case 6:
         return <SlideTrialCollective />;
-      case 8:
+      case 7:
         return <SlidePricing />;
-      case 9:
+      case 8:
         return <SlideComparisonTable />;
-      case 10:
+      case 9:
         return <SlideLiveDemo />;
-      case 11:
+      case 10:
         return <SlideRegisterTrial />;
-      case 12:
+      case 11:
         return <SlideClosing />;
       default:
         return <SlideCover onGoToSlide={goToSlide} />;
@@ -292,12 +289,12 @@ export default function App() {
       <div className="paper-grain-overlay" aria-hidden="true" />
 
       {/* Main Projector 16:9 Stage (responsive vertical stack on mobile) */}
-      <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[1360px] flex-col justify-center px-4 sm:px-8 lg:px-10 pt-4 sm:pt-5 lg:pt-6 pb-20">
+      <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[1360px] flex-col justify-start lg:justify-center px-4 sm:px-8 lg:px-10 pt-4 sm:pt-5 lg:pt-6 pb-24 lg:pb-20">
         <div
           ref={stageRef}
           key={currentIndex}
           data-testid={`slide-stage-${currentIndex + 1}`}
-          className="w-full min-h-[calc(100dvh-7.5rem)] lg:min-h-[600px] flex flex-col justify-between"
+          className="w-full flex-1 lg:flex-none lg:min-h-[600px] flex flex-col justify-between"
         >
           {renderActiveSlide()}
         </div>

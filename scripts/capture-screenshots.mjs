@@ -31,7 +31,7 @@ function toBrowserPath(filePath) {
   return execFileSync('wslpath', ['-w', filePath], { encoding: 'utf8' }).trim();
 }
 
-function captureUrl(chromeBin, targetUrl, outputPng, width, height, deviceScale = 2) {
+function captureUrl(chromeBin, targetUrl, outputPng, width, height, deviceScale = 2, budgetMs = 4500) {
   const outArg = toBrowserPath(outputPng);
   const args = [
     '--headless=new',
@@ -39,7 +39,7 @@ function captureUrl(chromeBin, targetUrl, outputPng, width, height, deviceScale 
     '--hide-scrollbars',
     `--force-device-scale-factor=${deviceScale}`,
     `--window-size=${width},${height}`,
-    '--virtual-time-budget=3500',
+    `--virtual-time-budget=${budgetMs}`,
     `--screenshot=${outArg}`,
     targetUrl,
   ];
@@ -57,6 +57,19 @@ function captureHtml(chromeBin, htmlContent, outputPng, width, height) {
     captureUrl(chromeBin, fileUrl, outputPng, width, height, 2);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+function liveRenderedHasJargon(chromeBin, targetUrl) {
+  try {
+    const dom = execFileSync(
+      chromeBin,
+      ['--headless=new', '--disable-gpu', '--virtual-time-budget=6000', '--dump-dom', targetUrl],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+    );
+    return /sqlite|multi-tenant|saas/i.test(dom);
+  } catch {
+    return true;
   }
 }
 
@@ -315,16 +328,16 @@ function buildAdminDashboardHtml() {
           <div class="mono" style="width:30px;height:30px;border-radius:8px;background:#FDFBF7;color:#111;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">MX</div>
           <div><div style="font-size:13px;font-weight:700;">Panel Admin BC</div><div class="mono" style="font-size:10px;color:#9A9994;">Paket Enterprise</div></div>
         </div>
-        <div class="nav-item nav-active">Pesanan Real-Time</div>
+        <div class="nav-item nav-active">Pesanan Langsung</div>
         <div class="nav-item">Katalog Produk</div>
         <div class="nav-item">Kupon & Flash Sale</div>
         <div class="nav-item">Live Chat Pembeli</div>
         <div class="nav-item">Laporan & PDF LPJ</div>
-        <div class="nav-item">Audit Log & Device</div>
+        <div class="nav-item">Catatan Aktivitas</div>
         <div class="nav-item">Tagihan & Paket</div>
       </div>
       <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:12px;">
-        <div class="mono" style="font-size:10px;color:#8FD19E;">● WEBSOCKET AKTIF</div>
+        <div class="mono" style="font-size:10px;color:#8FD19E;">● KONEKSI LANGSUNG AKTIF</div>
         <div style="font-size:11px;color:#CFCBC4;margin-top:4px;">Notifikasi pesanan instan terhubung</div>
       </div>
     </aside>
@@ -332,7 +345,7 @@ function buildAdminDashboardHtml() {
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <h1 class="serif" style="font-size:28px;font-weight:500;">Pesanan Masuk Real-Time</h1>
+            <h1 class="serif" style="font-size:28px;font-weight:500;">Pesanan Masuk Seketika</h1>
             <div style="font-size:12px;color:#787774;">Business Center SMK Nusantara • demo.murtix.cloud</div>
           </div>
           <div style="display:flex;gap:8px;">
@@ -349,7 +362,7 @@ function buildAdminDashboardHtml() {
         <div class="card" style="overflow:hidden;">
           <div style="padding:12px 16px;border-bottom:1px solid #EAEAEA;display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13px;">Antrean Pesanan Aktif</strong>
-            <span class="mono" style="font-size:11px;color:#787774;">Auto-sync Reverb • Tanpa refresh</span>
+            <span class="mono" style="font-size:11px;color:#787774;">Pembaruan Otomatis • Tanpa Muat Ulang</span>
           </div>
           <table>
             <thead><tr><th>Kode</th><th>Pemesan</th><th>Item</th><th>Pembayaran</th><th>Total</th><th>Status</th></tr></thead>
@@ -371,7 +384,7 @@ function buildAdminDashboardHtml() {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
         <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
           <div><div style="font-size:11px;color:#787774;">Petugas Piket Aktif</div><div style="font-size:13px;font-weight:700;margin-top:2px;">Shift 1 • Kelompok XI PM 2 (Terverifikasi)</div></div>
-          <span class="badge badge-sky">Device Lock</span>
+          <span class="badge badge-sky">Kunci Perangkat</span>
         </div>
         <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
           <div><div style="font-size:11px;color:#787774;">Pesan Live Chat Terbaru</div><div style="font-size:13px;font-weight:600;margin-top:2px;">Ibu Ratna: &ldquo;Kopi less sugar ya, ambil jam 10.00&rdquo;</div></div>
@@ -473,46 +486,46 @@ function buildMurtixLandingHtml() {
   </style></head><body>
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EAEAEA;padding-bottom:14px;">
       <div style="display:flex;align-items:center;gap:10px;"><div class="mono" style="width:32px;height:32px;border-radius:8px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">MX</div><strong style="font-size:15px;">Murtix Cloud</strong></div>
-      <div style="display:flex;gap:14px;font-size:12px;color:#787774;align-items:center;"><span>Fitur</span><span>Harga</span><span>Demo</span><span style="background:#111;color:#fff;padding:7px 14px;border-radius:999px;font-weight:600;">Daftar Gratis 14 Hari</span></div>
+      <div style="display:flex;gap:14px;font-size:12px;color:#787774;align-items:center;"><span>Fitur</span><span>Harga</span><span>Demo</span><span style="background:#111;color:#fff;padding:7px 14px;border-radius:999px;font-weight:600;">Uji Coba Starter 14 Hari</span></div>
     </div>
     <div class="grid">
       <div>
-        <span class="badge badge-sage">Auto-Provisioning &lt;5 Detik</span>
+        <span class="badge badge-sage">Aktif Otomatis &lt;5 Detik</span>
         <h1 class="serif" style="font-size:40px;line-height:1.08;margin-top:14px;font-weight:500;">Website Business Center SMK aktif dalam lima detik.</h1>
-        <p style="font-size:13px;line-height:1.6;color:#787774;margin-top:14px;">Tanpa setup server, 1 sekolah 1 database SQLite terisolasi, mulai Rp 500rb/tahun dengan Kode Rombongan kolektif independen.</p>
+        <p style="font-size:13px;line-height:1.6;color:#787774;margin-top:14px;">Tanpa repot urus perangkat, 1 sekolah = 1 ruang data terpisah, mulai Rp 500rb/tahun dengan Kode Rombongan kolektif mandiri.</p>
         <div style="display:flex;gap:10px;margin-top:20px;">
-          <div style="background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:700;">Buat Web Gratis 14 Hari</div>
-          <div style="background:#fff;border:1px solid #EAEAEA;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:600;">Coba demo.murtix.cloud</div>
+          <div style="background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:700;">Coba Starter 14 Hari</div>
+          <div style="background:#fff;border:1px solid #EAEAEA;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:600;">Lihat demo.murtix.cloud</div>
         </div>
       </div>
       <div class="card" style="padding:20px;">
         <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Pendaftaran Instan Sekolah</div>
         <div style="margin-bottom:10px;"><label style="font-size:11px;font-weight:600;color:#787774;">Nama Sekolah</label><div class="field">SMK Negeri 1 Kendal</div></div>
-        <div style="margin-bottom:10px;"><label style="font-size:11px;font-weight:600;color:#787774;">Alamat Subdomain</label><div class="field mono" style="display:flex;justify-content:space-between;"><span>smkn1kendal.murtix.cloud</span><span style="color:#346538;font-weight:700;">Tersedia</span></div></div>
+        <div style="margin-bottom:10px;"><label style="font-size:11px;font-weight:600;color:#787774;">Alamat Web Toko</label><div class="field mono" style="display:flex;justify-content:space-between;"><span>smkn1kendal.murtix.cloud</span><span style="color:#346538;font-weight:700;">Tersedia</span></div></div>
         <div style="margin-bottom:12px;"><label style="font-size:11px;font-weight:600;color:#787774;">Kode Rombongan Kolektif</label><div class="field mono" style="background:#EDF3EC;border-color:#B7D4B9;color:#346538;font-weight:700;">FORUMJATENG — Diskon Rp 500rb Aktif!</div></div>
-        <div style="background:#111;color:#fff;border-radius:10px;padding:11px;text-align:center;font-size:12px;font-weight:700;">Aktifkan Trial 14 Hari Sekarang</div>
+        <div style="background:#111;color:#fff;border-radius:10px;padding:11px;text-align:center;font-size:12px;font-weight:700;">Aktifkan Uji Coba Starter 14 Hari</div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
-      <div class="card" style="padding:16px;"><div class="mono" style="font-size:11px;color:#346538;font-weight:700;">STARTER</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 500.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">40 produk • 2 admin • Cash & QRIS • Promo Kolektif</div></div>
-      <div class="card" style="padding:16px;border-color:#111;"><div class="mono" style="font-size:11px;color:#1F6C9F;font-weight:700;">STANDAR • POPULER</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 1.050.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">Unlimited • Kupon & Flash Sale • Domain .sch.id • Excel</div></div>
-      <div class="card" style="padding:16px;"><div class="mono" style="font-size:11px;color:#956400;font-weight:700;">ENTERPRISE</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 2.100.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">White-Label • LiveChat • PDF LPJ • Gratis Domain .com</div></div>
+      <div class="card" style="padding:16px;"><div class="mono" style="font-size:11px;color:#346538;font-weight:700;">STARTER • UJI COBA 14 HARI</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 500.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">40 produk • 2 pengelola • Tunai & QRIS • Promo Kolektif</div></div>
+      <div class="card" style="padding:16px;border-color:#111;"><div class="mono" style="font-size:11px;color:#1F6C9F;font-weight:700;">STANDAR • AKTIVASI LANGSUNG</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 1.050.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">Unlimited • Kupon & Flash Sale • Domain .sch.id • Excel</div></div>
+      <div class="card" style="padding:16px;"><div class="mono" style="font-size:11px;color:#956400;font-weight:700;">ENTERPRISE • FULL SUITE</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">Rp 2.100.000<span style="font-size:11px;color:#787774;font-weight:400;">/thn</span></div><div style="font-size:11px;color:#787774;margin-top:6px;">Tanpa Watermark • LiveChat • PDF LPJ • Gratis Domain .com</div></div>
     </div>
     <div class="card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:#F7F6F3;">
-      <div style="font-size:12px;font-weight:600;color:#2F3437;">Isolasi SQLite WAL Per Sekolah • Invoice BOS/RKAS Resmi • Perpanjangan Tahun Ke-2 Independen</div>
+      <div style="font-size:12px;font-weight:600;color:#2F3437;">Ruang Data Terpisah Per Sekolah • Invoice BOS/RKAS Resmi • Perpanjangan Tahun Ke-2 Mandiri</div>
       <span class="badge badge-sage">Murtix Group</span>
     </div>
   </body></html>`;
 }
 
 function buildConsoleHtml() {
-  const tenants = [
-    { slug: 'demo', plan: 'Enterprise', status: 'Aktif', group: 'STAGE-DEMO', db: 'demo.sqlite', disk: '18.4 MB', tone: 'sage' },
-    { slug: 'smkn1kendal', plan: 'Starter', status: 'Trial 14h', group: 'FORUMJATENG (3/3)', db: 'smkn1kendal.sqlite', disk: '4.2 MB', tone: 'sky' },
-    { slug: 'smkn2solo', plan: 'Standar', status: 'Aktif', group: 'FORUMJATENG (3/3)', db: 'smkn2solo.sqlite', disk: '11.8 MB', tone: 'sage' },
-    { slug: 'smkbhakti', plan: 'Starter', status: 'Trial 14h', group: 'FORUMJATENG (3/3)', db: 'smkbhakti.sqlite', disk: '3.9 MB', tone: 'sky' },
-    { slug: 'smkn1pati', plan: 'Standar', status: 'Aktif', group: 'PATI-01 (3/3)', db: 'smkn1pati.sqlite', disk: '9.4 MB', tone: 'sage' },
-    { slug: 'smkmuh1mlg', plan: 'Enterprise', status: 'Aktif', group: 'MANDIRI', db: 'smkmuh1mlg.sqlite', disk: '24.1 MB', tone: 'sage' },
+  const schools = [
+    { slug: 'demo', plan: 'Enterprise', status: 'Aktif', group: 'STAGE-DEMO', vault: 'Terpisah • Demo', disk: '18.4 MB', tone: 'sage' },
+    { slug: 'smkn1kendal', plan: 'Starter', status: 'Uji Coba 14h', group: 'FORUMJATENG (3/3)', vault: 'Terpisah • SMKN 1', disk: '4.2 MB', tone: 'sky' },
+    { slug: 'smkn2solo', plan: 'Standar', status: 'Aktif', group: 'FORUMJATENG (3/3)', vault: 'Terpisah • SMKN 2', disk: '11.8 MB', tone: 'sage' },
+    { slug: 'smkbhakti', plan: 'Starter', status: 'Uji Coba 14h', group: 'FORUMJATENG (3/3)', vault: 'Terpisah • SMK Bhakti', disk: '3.9 MB', tone: 'sky' },
+    { slug: 'smkn1pati', plan: 'Standar', status: 'Aktif', group: 'PATI-01 (3/3)', vault: 'Terpisah • SMKN 1 Pati', disk: '9.4 MB', tone: 'sage' },
+    { slug: 'smkmuh1mlg', plan: 'Enterprise', status: 'Aktif', group: 'MANDIRI', vault: 'Terpisah • SMK Muh 1', disk: '24.1 MB', tone: 'sage' },
   ];
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><style>${SHARED_CSS}
     body { padding: 24px 28px; background: #F7F6F3; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; }
@@ -522,25 +535,25 @@ function buildConsoleHtml() {
   </style></head><body>
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <div><span class="badge badge-sky">Developer Console • Terisolasi</span><h1 class="serif" style="font-size:27px;font-weight:500;margin-top:6px;">Manajemen Tenant & Rombongan</h1></div>
+        <div><span class="badge badge-sky">Panel Layanan • Terisolasi</span><h1 class="serif" style="font-size:27px;font-weight:500;margin-top:6px;">Manajemen Sekolah & Rombongan</h1></div>
         <div class="mono" style="font-size:11px;color:#346538;background:#EDF3EC;padding:6px 12px;border-radius:8px;font-weight:700;">console.murtix.cloud</div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
-        <div class="card" style="padding:14px;"><div style="font-size:10.5px;color:#787774;">Tenant Aktif & Trial</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">12 Sekolah</div></div>
+        <div class="card" style="padding:14px;"><div style="font-size:10.5px;color:#787774;">Sekolah Aktif & Uji Coba</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">12 Sekolah</div></div>
         <div class="card" style="padding:14px;"><div style="font-size:10.5px;color:#787774;">Kode FORUMJATENG</div><div class="mono" style="font-size:21px;font-weight:700;color:#346538;margin-top:4px;">Diskon Aktif</div></div>
-        <div class="card" style="padding:14px;"><div style="font-size:10.5px;color:#787774;">Isolasi Database</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">100% WAL</div></div>
+        <div class="card" style="padding:14px;"><div style="font-size:10.5px;color:#787774;">Ruang Data Mandiri</div><div class="mono" style="font-size:21px;font-weight:700;margin-top:4px;">100% Terpisah</div></div>
       </div>
       <div class="card" style="overflow:hidden;">
         <table>
-          <thead><tr><th>Subdomain</th><th>Paket</th><th>Status</th><th>Rombongan</th><th>Database SQLite</th><th>Disk</th></tr></thead>
+          <thead><tr><th>Alamat Web</th><th>Paket</th><th>Status</th><th>Rombongan</th><th>Ruang Data</th><th>Media</th></tr></thead>
           <tbody>
-            ${tenants.map((t) => `
+            ${schools.map((t) => `
               <tr>
                 <td class="mono" style="font-weight:700;">${t.slug}.murtix.cloud</td>
                 <td>${t.plan}</td>
                 <td><span class="badge badge-${t.tone}">${t.status}</span></td>
                 <td class="mono" style="color:#346538;font-weight:600;">${t.group}</td>
-                <td class="mono" style="color:#787774;">tenants/${t.db}</td>
+                <td style="color:#555;font-weight:500;">${t.vault}</td>
                 <td class="mono">${t.disk}</td>
               </tr>
             `).join('')}
@@ -552,7 +565,7 @@ function buildConsoleHtml() {
       <div class="card" style="padding:16px;">
         <div class="mono" style="font-size:11px;color:#346538;font-weight:700;">ROMBONGAN KOLEKTIF AKTIF</div>
         <div style="font-size:14px;font-weight:700;margin-top:6px;">FORUMJATENG — 3 / 3 Sekolah Terpenuhi</div>
-        <div style="font-size:12px;color:#787774;margin-top:4px;">Starter otomatis Rp 500.000/thn • Akun & tagihan tiap sekolah tetap 100% independen.</div>
+        <div style="font-size:12px;color:#787774;margin-top:4px;">Starter otomatis Rp 500.000/thn • Akun & tagihan tiap sekolah tetap 100% mandiri.</div>
       </div>
       <div class="card" style="padding:16px;">
         <div class="mono" style="font-size:11px;color:#1F6C9F;font-weight:700;">INVOICE BOS / RKAS TERBARU</div>
@@ -568,34 +581,37 @@ async function main() {
   const chromeBin = resolveChrome();
   const requireLive = process.argv.includes('--live');
   const includeLiveDemo = process.argv.includes('--live-demo');
+  const includeStudioFallbacks = process.argv.includes('--all');
 
   const demoLive = await isMurtixLive('https://demo.murtix.cloud');
-  const landingLive = await isMurtixLive('https://murtix.cloud');
+  const landingLive = await isMurtixLive('https://murtix.cloud/bc');
 
   console.log(`Browser: ${chromeBin}`);
-  console.log(`Live status -> murtix.cloud: ${landingLive}, demo.murtix.cloud: ${demoLive}`);
+  console.log(`Live status -> murtix.cloud/bc: ${landingLive}, demo.murtix.cloud: ${demoLive}`);
 
   if (requireLive && !landingLive) {
     throw new Error(
-      `Mode --live gagal: https://murtix.cloud belum menyajikan Murtix Cloud. Screenshot lama dipertahankan aman.`
+      `Mode --live gagal: https://murtix.cloud/bc belum menyajikan Murtix Cloud. Screenshot lama dipertahankan aman.`
     );
   }
 
-  // demo.murtix.cloud renders an animated splash overlay on cold headless visits; use clean 2x studio renders unless --live-demo is explicitly requested
-  if (includeLiveDemo && demoLive) {
-    captureUrl(chromeBin, 'https://demo.murtix.cloud', path.join(OUT_DIR, 'storefront.png'), 1280, 760, 2);
-    captureUrl(chromeBin, 'https://demo.murtix.cloud/cart', path.join(OUT_DIR, 'checkout.png'), 500, 960, 2);
-  } else {
-    captureHtml(chromeBin, buildStorefrontHtml(), path.join(OUT_DIR, 'storefront.png'), 1280, 760);
-    captureHtml(chromeBin, buildCheckoutMobileHtml(), path.join(OUT_DIR, 'checkout.png'), 500, 960);
+  // Real manual screenshots (katalog.png, checkout-real.png, admin-dashboard-real.png, admin-reports-real.png)
+  // are NEVER overwritten. Only regenerate optional studio fallback PNGs when --all is passed.
+  if (includeStudioFallbacks) {
+    if (includeLiveDemo && demoLive) {
+      captureUrl(chromeBin, 'https://demo.murtix.cloud', path.join(OUT_DIR, 'storefront.png'), 1280, 760, 2);
+      captureUrl(chromeBin, 'https://demo.murtix.cloud/cart', path.join(OUT_DIR, 'checkout.png'), 500, 960, 2);
+    } else {
+      captureHtml(chromeBin, buildStorefrontHtml(), path.join(OUT_DIR, 'storefront.png'), 1280, 760);
+      captureHtml(chromeBin, buildCheckoutMobileHtml(), path.join(OUT_DIR, 'checkout.png'), 500, 960);
+    }
+    captureHtml(chromeBin, buildAdminDashboardHtml(), path.join(OUT_DIR, 'admin-dashboard.png'), 1280, 760);
+    captureHtml(chromeBin, buildAdminReportsHtml(), path.join(OUT_DIR, 'admin-reports.png'), 1280, 760);
   }
 
-  // Admin, Reports & Console require authenticated sessions; use clean sanitized 2x studio renders
-  captureHtml(chromeBin, buildAdminDashboardHtml(), path.join(OUT_DIR, 'admin-dashboard.png'), 1280, 760);
-  captureHtml(chromeBin, buildAdminReportsHtml(), path.join(OUT_DIR, 'admin-reports.png'), 1280, 760);
-
-  if (landingLive) {
-    captureUrl(chromeBin, 'https://murtix.cloud', path.join(OUT_DIR, 'murtix-landing.png'), 1120, 840, 2);
+  const useLiveLanding = landingLive && (requireLive || !liveRenderedHasJargon(chromeBin, 'https://murtix.cloud/bc'));
+  if (useLiveLanding) {
+    captureUrl(chromeBin, 'https://murtix.cloud/bc', path.join(OUT_DIR, 'murtix-landing.png'), 1120, 840, 2, 7000);
   } else {
     captureHtml(chromeBin, buildMurtixLandingHtml(), path.join(OUT_DIR, 'murtix-landing.png'), 1120, 840);
   }

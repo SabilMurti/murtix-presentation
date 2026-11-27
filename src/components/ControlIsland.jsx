@@ -39,12 +39,12 @@ export default function ControlIsland({
   return (
     <nav
       aria-label="Kontrol Presentasi"
-      className="fixed bottom-3 left-1/2 z-30 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-2xl"
+      className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-30 -translate-x-1/2 w-[calc(100%-1rem)] sm:w-[calc(100%-1.5rem)] max-w-2xl"
     >
-      <div className="rounded-full bg-[#FFFFFF]/92 backdrop-blur-xl ring-1 ring-[#111111]/10 px-2.5 py-1.5 shadow-[0_8px_28px_rgba(17,17,17,0.06)]">
-        <div className="flex items-center justify-between gap-2">
+      <div className="rounded-full bg-[#FFFFFF]/92 backdrop-blur-xl ring-1 ring-[#111111]/10 px-2 sm:px-2.5 py-1.5 shadow-[0_8px_28px_rgba(17,17,17,0.06)]">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2">
           {/* Navigation prev / counter / next */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             <button
               type="button"
               onClick={onPrev}
@@ -55,7 +55,7 @@ export default function ControlIsland({
               <ArrowLeft size={14} weight="bold" />
             </button>
 
-            <div className="flex flex-col items-center px-2 min-w-[4.5rem]">
+            <div className="flex flex-col items-center px-1.5 sm:px-2 min-w-[3.75rem] sm:min-w-[4.5rem]">
               <span className="font-mono text-xs font-semibold text-[#111111] tabular-nums-strict">
                 {String(currentIndex + 1).padStart(2, '0')}
                 <span className="text-[#787774]"> / {String(totalSlides).padStart(2, '0')}</span>
